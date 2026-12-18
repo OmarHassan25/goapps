@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>GO Apps news</title>
+  <link>https://omarhassan25.github.io/goapps/news/</link>
+  <description>Release notes and comparisons for GO Apps' Android apps.</description>
+  <language>en</language>
+  <item>
+    <title>Latch compared with AppBlock and Stay Focused</title>
+    <link>https://omarhassan25.github.io/goapps/news/latch-appblock-stay-focused/</link>
+    <guid>https://omarhassan25.github.io/goapps/news/latch-appblock-stay-focused/</guid>
+    <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Three Android app blockers side by side: price, ads, strict mode, website and feed blocking, and what each listing says about permissions.</description>
+  </item>
+  <item>
+    <title>Auto Redial Pro 1.3.0: a new look, real answer detection and Premium</title>
+    <link>https://omarhassan25.github.io/goapps/news/auto-redial-pro-1-3-0/</link>
+    <guid>https://omarhassan25.github.io/goapps/news/auto-redial-pro-1-3-0/</guid>
+    <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Version 1.3.0 tells a real answer from a busy line, adds a ring limit and a session time limit, and brings an optional one-time Premium purchase.</description>
+  </item>
+  <item>
+    <title>Auto Redial Pro compared with two other redial apps</title>
+    <link>https://omarhassan25.github.io/goapps/news/auto-redial-apps-compared/</link>
+    <guid>https://omarhassan25.github.io/goapps/news/auto-redial-apps-compared/</guid>
+    <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+    <description>How Auto Redial Pro, Auto Redial by lithiumS and Auto Redial Pro - Ad Free by Water Labs compare on price, ads and the features their Google Play listings describe.</description>
+  </item>
+</channel>
+</rss>

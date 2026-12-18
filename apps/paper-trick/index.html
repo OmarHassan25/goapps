@@ -16,6 +16,8 @@
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/goapps/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/goapps/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="GO Apps news" href="/goapps/feed.xml">
+<script src="/goapps/js/store.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Paper Trick", "operatingSystem": "Android", "applicationCategory": "GameApplication", "description": "A paper theatre where the host lies. Outsmart him in 150 trick puzzles.", "url": "https://omarhassan25.github.io/goapps/apps/paper-trick/", "installUrl": "https://play.google.com/store/apps/details?id=com.goapps.papertrick", "image": "https://omarhassan25.github.io/goapps/img/paper-trick/icon.webp", "publisher": {"@type": "Organization", "name": "GO Apps"}}</script>
 </head>
 <body>
@@ -25,6 +27,7 @@
     <a class="brand" href="/goapps/" aria-label="GO Apps home"><span class="mark" aria-hidden="true">GO</span> Apps</a>
     <nav aria-label="Main">
       <a href="/goapps/#apps">Apps</a>
+      <a href="/goapps/news/">News</a>
       <a href="/goapps/privacy/">Privacy</a>
       <a href="/goapps/contact/">Contact</a>
     </nav>
@@ -38,7 +41,10 @@
       <p class="crumb"><a href="/goapps/#g-games">Puzzle games</a></p>
       <h1>Paper Trick</h1>
       <p class="lede">A paper theatre where the host lies. Outsmart him in 150 trick puzzles.</p>
-      <a class="badge " href="https://play.google.com/store/apps/details?id=com.goapps.papertrick"><img src="/goapps/img/google-play-badge.png" width="646" height="250" alt="Get Paper Trick on Google Play"></a>
+      <div class="get">
+        <a class="btn get-btn" href="https://play.google.com/store/apps/details?id=com.goapps.papertrick">Get the app</a>
+        <div class="badges"><a href="https://play.google.com/store/apps/details?id=com.goapps.papertrick"><img class="play-badge" src="/goapps/img/google-play-badge.png" width="646" height="250" alt="Get Paper Trick on Google Play"></a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -50,33 +56,36 @@
     <h2>What it does</h2>
     <p>Crease, the host, gives you an instruction for every trick. Sometimes he means it. You fold, peel, tear, tilt the phone or do nothing at all, and the answer is always on the screen.</p>
     <ul class="ticks"><li>150 hand-made trick puzzles across 7 worlds</li><li>Paper you can fold, peel and tear</li><li>Three hints per level, from a nudge to the full answer</li><li>No pixel hunting and no luck</li><li>Works offline once installed</li></ul>
+    <div class="whatsnew"><h2>What's new</h2><p class="meta">Google Play update of 9 November 2026</p><p>First release of the Papertrick Show: 150 trick puzzles across 7 worlds.</p></div>
+    
   </section>
   <aside class="facts" aria-label="Details">
     <dl>
       <dt>Price</dt><dd>Free with ads. Hints can also be earned by watching an ad you choose.</dd>
       <dt>Platform</dt><dd>Android, from Google Play</dd>
+      <dt>Last updated</dt><dd>9 November 2026</dd>
       <dt>Package</dt><dd><code>com.goapps.papertrick</code></dd>
       <dt>Privacy</dt><dd><a href="https://omarhassan25.github.io/papertrick-privacy/">Paper Trick privacy policy</a></dd>
     </dl>
   </aside>
 </div>
 <section class="wrap more" aria-labelledby="more">
-  <h2 id="more">More puzzle games</h2>
+  <h2 id="more">Related apps</h2>
   <ul class="cards">
 <li class="card" style="--accent:#5a2fc0">
   <img class="icon" src="/goapps/img/stardoku/icon.webp" width="64" height="64" alt="" loading="lazy">
   <div>
-    <h3><a href="/goapps/apps/stardoku/">Stardoku</a></h3>
+    <h3><a class="stretch" href="https://play.google.com/store/apps/details?id=app.kawkaba" data-ios="https://apps.apple.com/app/id6838046446">Stardoku<span class="sr">, open in your app store</span></a></h3>
     <p>A star logic puzzle. Solve 336 levels to light up 28 real constellations.</p>
-    <a class="play" href="https://play.google.com/store/apps/details?id=app.kawkaba">Google Play<span class="sr"> page for Stardoku</span></a>
+    <p class="card-foot"><span>Android and iPhone</span> <a class="more-link" href="/goapps/apps/stardoku/">About the app<span class="sr">: Stardoku</span></a></p>
   </div>
 </li>
 <li class="card" style="--accent:#f08a5d">
   <img class="icon" src="/goapps/img/catsdoku/icon.webp" width="64" height="64" alt="" loading="lazy">
   <div>
-    <h3><a href="/goapps/apps/catsdoku/">Catsdoku</a></h3>
+    <h3><a class="stretch" href="https://play.google.com/store/apps/details?id=com.goapps.catsdoku" data-ios="https://apps.apple.com/app/id6841112950">Catsdoku<span class="sr">, open in your app store</span></a></h3>
     <p>Find a home for every cat. A logic puzzle for children and families.</p>
-    <a class="play" href="https://play.google.com/store/apps/details?id=com.goapps.catsdoku">Google Play<span class="sr"> page for Catsdoku</span></a>
+    <p class="card-foot"><span>Android and iPhone</span> <a class="more-link" href="/goapps/apps/catsdoku/">About the app<span class="sr">: Catsdoku</span></a></p>
   </div>
 </li>
   </ul>
@@ -84,13 +93,15 @@
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <p><strong>GO Apps</strong> publishes Android apps on <a href="https://play.google.com/store/apps/developer?id=GO+Apps">Google Play</a>.</p>
+    <p><strong>GO Apps</strong> publishes apps on <a href="https://play.google.com/store/apps/developer?id=GO+Apps">Google Play</a> and the App Store.</p>
     <nav aria-label="Footer">
       <a href="/goapps/#apps">Apps</a>
+      <a href="/goapps/news/">News and updates</a>
+      <a href="/goapps/feed.xml">RSS feed</a>
       <a href="/goapps/privacy/">Privacy policy</a>
       <a href="/goapps/contact/">Contact</a>
     </nav>
-    <p class="fine">&copy; 2026 GO Apps. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="fine">&copy; 2026 GO Apps. Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.</p>
   </div>
 </footer>
 </body>

@@ -13,3 +13,25 @@ Then run `python3 build.py` and commit the regenerated pages.
 ## Editing
 
 The app list, copy and privacy links live in `APPS` in `build.py`. Images are in `img/<app>/`: `icon.webp`, screenshots `s1.webp` to `s6.webp`, and `og.jpg` (the feature graphic, used for link previews). Run `python3 build.py` after any change.
+
+## Store links
+
+Card and "Get the app" links point to Google Play. `js/store.js` swaps in the App Store page on iPhone and iPad for apps listed in `IOS` in `build.py`. Without JavaScript the links still open Google Play. On a desktop, app pages show both store badges.
+
+`UPDATES` in `build.py` holds each app's "Updated on" date and "What's new" text from Google Play. Copy them again from the listings when an app updates.
+
+## News
+
+Each post is a Markdown file in `posts/`, named `YYYY-MM-DD-slug.md`, with a header like this:
+
+```
+title: Post title
+date: 2026-12-18
+app: auto-redial
+tags: release
+checked: 2026-12-18
+summary: One sentence for the list page and the RSS feed.
+---
+```
+
+`checked` is for comparison posts: the date the store listings were read. Comparisons use only facts from each app's current public store listing, link their sources, and name other apps in plain text only. Posts support `##` headings, `-` lists, `|` tables, links and bold. `build.py` writes the post pages, the news list and `feed.xml`.

@@ -3,7 +3,11 @@
 so hosting needs no build step. Run `python3 build.py` after editing the data."""
 from html import escape
 from pathlib import Path
+from datetime import date
+from email.utils import format_datetime
+from datetime import datetime, timezone
 import json
+import re
 
 BASE = "/goapps"  # path the site is served under; "" once it moves to its own domain
 SITE = "https://omarhassan25.github.io" + BASE
@@ -178,6 +182,78 @@ APPS = [
 ]
 BY_SLUG = {a["slug"]: a for a in APPS}
 
+# App Store pages, checked 18 December 2026. Apps not listed here are Android only.
+IOS = {
+    "latch": "https://apps.apple.com/app/id6825939547",
+    "directchat": "https://apps.apple.com/app/id6759843154",
+    "toolbox-pro": "https://apps.apple.com/app/id6759578580",
+    "stardoku": "https://apps.apple.com/app/id6838046446",
+    "catsdoku": "https://apps.apple.com/app/id6841112950",
+}
+
+# "Updated on" and "What's new" from each Google Play listing, checked 18 December 2026.
+UPDATES = {
+    "app-lock-pro": ("2026-12-06", "Fixed a crash that could happen after you restart your phone. App Lock now starts protecting your locked apps sooner after the first unlock."),
+    "stardoku": ("2026-12-01", "A new look: a glowing night sky across the whole game. New players get a short introduction to the rules, the map shows your path level by level, and the first levels guide you and explain any wrong star."),
+    "toolbox-pro": ("2026-11-10", None),
+    "latch": ("2026-12-14", None),
+    "app-lock": ("2026-12-16", "Samsung phones no longer skip the lock when you open a locked app right after unlocking another. The PIN keypad no longer slips under the navigation bar, App Lock uses less battery in the background, and no ads show when you open the camera, phone or maps."),
+    "catsdoku": ("2026-11-30", "First release."),
+    "hush": ("2026-10-14", None),
+    "wavelauncher": ("2026-12-14", "New Help in Settings: answers about every feature, with search\nFolders: choose a gray or black background in Settings, Home screen\nIcons only: favorites without names\nOne-line notification cards: tap one to read the message\nOption to show the sender next to the app's name\nVibration fixed on phones where the rail's ticks couldn't be felt, plus a \"Stronger vibration\" option"),
+    "auto-redial": ("2026-09-29", None),
+    "prayer-times": ("2026-09-26", "Full athan playback with a Stop button, custom athan sounds from your phone, a new Abdul Basit Abdus Samad athan, correct prayer times during daylight saving, and automatic city and method update when you travel."),
+    "paper-trick": ("2026-11-09", "First release of the Papertrick Show: 150 trick puzzles across 7 worlds."),
+    "directchat": ("2026-02-25", None),
+    "apk-extractor": ("2026-10-17", "New Pro: auto-backup apps when they update, keep old versions to roll back, and back up many apps at once\nSplit apps from Google Play are now saved as .apks with every part included\nFixed app icons sometimes showing on the wrong app while scrolling\nNew look for the upgrade screen and bug fixes"),
+}
+
+
+def nice_date(iso):
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def inline(t):
+    t = escape(t, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+
+
+def markdown(text):
+    """The small Markdown subset the posts use: ## headings, - lists, | tables, paragraphs, links, bold."""
+    out = []
+    for block in text.strip().split("\n\n"):
+        lines = block.strip().split("\n")
+        if lines[0].startswith("## "):
+            out.append(f"<h2>{inline(lines[0][3:])}</h2>")
+        elif all(l.startswith("- ") for l in lines):
+            out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif lines[0].startswith("|"):
+            rows = [[c.strip() for c in l.strip("|").split("|")] for l in lines if not set(l) <= set("|-: ")]
+            headrow = "".join(f'<th scope="col">{inline(c)}</th>' for c in rows[0])
+            body = "".join("<tr>" + f'<th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>" for r in rows[1:])
+            out.append(f'<div class="table-wrap" tabindex="0"><table><thead><tr>{headrow}</tr></thead><tbody>{body}</tbody></table></div>')
+        else:
+            out.append(f"<p>{inline(' '.join(lines))}</p>")
+    return "\n".join(out)
+
+
+def load_posts():
+    posts = []
+    for f in sorted((ROOT / "posts").glob("*.md"), reverse=True):
+        meta, body = f.read_text().split("\n---\n", 1)
+        p = dict(l.split(": ", 1) for l in meta.strip().split("\n"))
+        p["tags"] = [t.strip() for t in p.get("tags", "").split(",") if t.strip()]
+        p["slug"] = f.stem[11:]
+        p["html"] = markdown(body)
+        assert p["app"] in BY_SLUG, f"{f.name}: unknown app {p['app']}"
+        posts.append(p)
+    return sorted(posts, key=lambda p: p["date"], reverse=True)
+
+
+POSTS = load_posts()
+
 
 def shots(a):
     d = ROOT / "img" / a["slug"]
@@ -204,6 +280,8 @@ def head(title, desc, path, og_image, extra=""):
 <meta name="theme-color" content="#f6f5f1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="alternate" type="application/rss+xml" title="GO Apps news" href="/feed.xml">
+<script src="/js/store.js" defer></script>
 {extra}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -212,6 +290,7 @@ def head(title, desc, path, og_image, extra=""):
     <a class="brand" href="/" aria-label="GO Apps home"><span class="mark" aria-hidden="true">GO</span> Apps</a>
     <nav aria-label="Main">
       <a href="/#apps">Apps</a>
+      <a href="/news/">News</a>
       <a href="/privacy/">Privacy</a>
       <a href="/contact/">Contact</a>
     </nav>
@@ -225,13 +304,15 @@ def foot():
     return f"""</main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <p><strong>GO Apps</strong> publishes Android apps on <a href="{DEV_PAGE}">Google Play</a>.</p>
+    <p><strong>GO Apps</strong> publishes apps on <a href="{DEV_PAGE}">Google Play</a> and the App Store.</p>
     <nav aria-label="Footer">
       <a href="/#apps">Apps</a>
+      <a href="/news/">News and updates</a>
+      <a href="/feed.xml">RSS feed</a>
       <a href="/privacy/">Privacy policy</a>
       <a href="/contact/">Contact</a>
     </nav>
-    <p class="fine">&copy; {YEAR} GO Apps. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="fine">&copy; {YEAR} GO Apps. Google Play and the Google Play logo are trademarks of Google LLC. App Store is a service mark of Apple Inc.</p>
   </div>
 </footer>
 </body>
@@ -239,18 +320,34 @@ def foot():
 """
 
 
-def badge(a, cls=""):
-    return (f'<a class="badge {cls}" href="{PLAY}{a["pkg"]}">'
-            f'<img src="/img/google-play-badge.png" width="646" height="250" alt="Get {escape(a["name"])} on Google Play"></a>')
+def store_attrs(a):
+    """The link opens Google Play. On iPhone and iPad, js/store.js swaps in the App Store page."""
+    ios = IOS.get(a["slug"])
+    return f'href="{PLAY}{a["pkg"]}"' + (f' data-ios="{ios}"' if ios else "")
+
+
+def platforms(a):
+    return "Android and iPhone" if a["slug"] in IOS else "Android"
+
+
+def get_app(a):
+    name = escape(a["name"])
+    ios = IOS.get(a["slug"])
+    apple = (f'<a href="{ios}"><img src="/img/app-store-badge.svg" width="120" height="40" alt="Download {name} on the App Store"></a>'
+             if ios else "")
+    return f"""<div class="get">
+        <a class="btn get-btn" {store_attrs(a)}>Get the app</a>
+        <div class="badges"><a href="{PLAY}{a["pkg"]}"><img class="play-badge" src="/img/google-play-badge.png" width="646" height="250" alt="Get {name} on Google Play"></a>{apple}</div>
+      </div>"""
 
 
 def card(a):
     return f"""<li class="card" style="--accent:{a['accent']}">
   <img class="icon" src="/img/{a['slug']}/icon.webp" width="64" height="64" alt="" loading="lazy">
   <div>
-    <h3><a href="/apps/{a['slug']}/">{escape(a['name'])}</a></h3>
+    <h3><a class="stretch" {store_attrs(a)}>{escape(a['name'])}<span class="sr">, open in your app store</span></a></h3>
     <p>{escape(a['tagline'])}</p>
-    <a class="play" href="{PLAY}{a['pkg']}">Google Play<span class="sr"> page for {escape(a['name'])}</span></a>
+    <p class="card-foot"><span>{platforms(a)}</span> <a class="more-link" href="/apps/{a['slug']}/">About the app<span class="sr">: {escape(a['name'])}</span></a></p>
   </div>
 </li>"""
 
@@ -278,7 +375,7 @@ def home():
   <div class="wrap hero-in">
     <div class="hero-text">
       <h1>Android apps that lock, block, redial and solve.</h1>
-      <p class="lede">GO Apps publishes {len(APPS)} apps on Google Play. Most work offline, need no account and keep what you do on your phone.</p>
+      <p class="lede">GO Apps publishes {len(APPS)} apps on Google Play, {len(IOS)} of them also on the App Store. Most work offline, need no account and keep what you do on your phone.</p>
       <p class="hero-links"><a class="btn" href="#apps">See all apps</a> <a class="link" href="{DEV_PAGE}">GO Apps on Google Play</a></p>
     </div>
     <div class="shelf" aria-label="App icons">{icons}</div>
@@ -286,7 +383,83 @@ def home():
 </section>
 <div class="wrap" id="apps">
 {sections}</div>
+<section class="wrap group" aria-labelledby="g-news">
+  <div class="group-head"><h2 id="g-news">News and updates</h2><p><a href="/news/">All posts</a></p></div>
+  <ul class="news-list">{"".join(post_item(p) for p in POSTS[:3])}</ul>
+</section>
 """ + foot())
+
+
+def whatsnew(a):
+    when, text = UPDATES[a["slug"]]
+    if not text:
+        return ""
+    lines = text.split("\n")
+    body = ("<ul>" + "".join(f"<li>{escape(l)}</li>" for l in lines) + "</ul>") if len(lines) > 1 else f"<p>{escape(text)}</p>"
+    return f"""<div class="whatsnew"><h2>What's new</h2><p class="meta">Google Play update of {nice_date(when)}</p>{body}</div>"""
+
+
+def app_news(a):
+    mine = [p for p in POSTS if p["app"] == a["slug"]]
+    if not mine:
+        return ""
+    return '<div class="app-news"><h2>News</h2><ul class="news-list">' + "".join(post_item(p) for p in mine) + "</ul></div>"
+
+
+def post_item(p):
+    return f"""<li><p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time> · {escape(BY_SLUG[p['app']]['name'])} · {escape(', '.join(p['tags']))}</p>
+<h3><a href="/news/{p['slug']}/">{inline(p['title'])}</a></h3><p>{escape(p['summary'])}</p></li>"""
+
+
+def news_index():
+    items = "".join(post_item(p) for p in POSTS)
+    return (head("News and updates | GO Apps", "Release notes and fair comparisons for GO Apps' Android apps.", "/news/", "/img/og-home.png")
+            + f"""<article class="wrap prose">
+<h1>News and updates</h1>
+<p class="lede">Release notes for our apps, and comparisons with other apps built only from public store listings. <a href="/feed.xml">Follow with RSS</a>.</p>
+<ul class="news-list">{items}</ul>
+</article>
+""" + foot())
+
+
+def post_page(p):
+    a = BY_SLUG[p["app"]]
+    checked = f'<p class="checked">Store listings checked on {nice_date(p["checked"])}.</p>' if p.get("checked") else ""
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
+          "description": p["summary"], "url": SITE + f"/news/{p['slug']}/", "publisher": {"@type": "Organization", "name": "GO Apps"}}
+    return (head(f"{p['title']} | GO Apps", p["summary"], f"/news/{p['slug']}/", f"/img/{a['slug']}/og.jpg",
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+            + f"""<article class="wrap prose post">
+<p class="crumb"><a href="/news/">News and updates</a></p>
+<h1>{inline(p['title'])}</h1>
+<p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time> · <a href="/apps/{a['slug']}/">{escape(a['name'])}</a> · {escape(', '.join(p['tags']))}</p>
+{checked}
+{p['html']}
+</article>
+""" + foot())
+
+
+def feed():
+    def rfc(d):
+        return format_datetime(datetime.fromisoformat(d).replace(hour=12, tzinfo=timezone.utc))
+    items = "".join(f"""  <item>
+    <title>{escape(p['title'])}</title>
+    <link>{SITE}/news/{p['slug']}/</link>
+    <guid>{SITE}/news/{p['slug']}/</guid>
+    <pubDate>{rfc(p['date'])}</pubDate>
+    <description>{escape(p['summary'])}</description>
+  </item>
+""" for p in POSTS)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>GO Apps news</title>
+  <link>{SITE}/news/</link>
+  <description>Release notes and comparisons for GO Apps' Android apps.</description>
+  <language>en</language>
+{items}</channel>
+</rss>
+"""
 
 
 def app_page(a):
@@ -297,10 +470,10 @@ def app_page(a):
     group = next(g for g in GROUPS if g[0] == a["group"])
     more = [b for b in APPS if b["group"] == a["group"] and b is not a][:3]
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": a["full"],
-          "operatingSystem": "Android", "applicationCategory": "GameApplication" if a["group"] == "games" else "UtilitiesApplication",
+          "operatingSystem": "Android, iOS" if a["slug"] in IOS else "Android", "applicationCategory": "GameApplication" if a["group"] == "games" else "UtilitiesApplication",
           "description": a["tagline"], "url": SITE + f"/apps/{a['slug']}/", "installUrl": PLAY + a["pkg"],
           "image": SITE + f"/img/{a['slug']}/icon.webp", "publisher": {"@type": "Organization", "name": "GO Apps"}}
-    title = f"{a['full']} for Android | GO Apps"
+    title = f"{a['full']} for {platforms(a)} | GO Apps"
     return (head(title, a["tagline"], f"/apps/{a['slug']}/", f"/img/{a['slug']}/og.jpg",
                  f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
             + f"""<section class="app-hero" style="--accent:{a['accent']}">
@@ -310,7 +483,7 @@ def app_page(a):
       <p class="crumb"><a href="/#g-{a['group']}">{group[1]}</a></p>
       <h1>{escape(a['full'])}</h1>
       <p class="lede">{escape(a['tagline'])}</p>
-      {badge(a)}
+      {get_app(a)}
     </div>
   </div>
 </section>
@@ -322,18 +495,21 @@ def app_page(a):
     <h2>What it does</h2>
     <p>{escape(a['about'])}</p>
     <ul class="ticks">{feats}</ul>
+    {whatsnew(a)}
+    {app_news(a)}
   </section>
   <aside class="facts" aria-label="Details">
     <dl>
       <dt>Price</dt><dd>{escape(a['price'])}</dd>
-      <dt>Platform</dt><dd>Android, from Google Play</dd>
+      <dt>Platform</dt><dd>{"Android, from Google Play. iPhone and iPad, from the App Store." if a["slug"] in IOS else "Android, from Google Play"}</dd>
+      <dt>Last updated</dt><dd>{nice_date(UPDATES[a["slug"]][0])}</dd>
       <dt>Package</dt><dd><code>{a['pkg']}</code></dd>
       <dt>Privacy</dt><dd><a href="{a['privacy']}">{escape(a['name'])} privacy policy</a></dd>
     </dl>
   </aside>
 </div>
 <section class="wrap more" aria-labelledby="more">
-  <h2 id="more">More {group[1].lower()}</h2>
+  <h2 id="more">Related apps</h2>
   <ul class="cards">
 {chr(10).join(card(b) for b in more)}
   </ul>
@@ -425,7 +601,12 @@ if __name__ == "__main__":
     write("privacy/index.html", privacy())
     write("contact/index.html", contact())
     write("404.html", notfound())
-    urls = ["/", "/privacy/", "/contact/"] + [f"/apps/{a['slug']}/" for a in APPS]
+    write("news/index.html", news_index())
+    for p in POSTS:
+        write(f"news/{p['slug']}/index.html", post_page(p))
+    (ROOT / "feed.xml").write_text(feed())
+    assert set(UPDATES) == set(BY_SLUG) and set(IOS) <= set(BY_SLUG)
+    urls = ["/", "/news/", "/privacy/", "/contact/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/news/{p['slug']}/" for p in POSTS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

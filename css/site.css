@@ -67,7 +67,8 @@ p { margin: 0 0 1em; }
 .card h3 a { text-decoration: none; }
 .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
 .card p { color: var(--muted); font-size: .95rem; margin-bottom: 10px; }
-.card .play { position: relative; z-index: 1; font-size: .9rem; font-weight: 600; }
+.card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 0 !important; font-size: .85rem !important; }
+.more-link { position: relative; z-index: 1; font-weight: 600; color: var(--ink); }
 .card:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .card h3 a:focus-visible { outline: none; }
 
@@ -78,8 +79,16 @@ p { margin: 0 0 1em; }
 .app-hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
 .crumb { margin-bottom: 10px; font-size: .9rem; font-weight: 600; }
 .crumb a { color: var(--muted); }
-.badge { display: inline-block; margin: 8px 0 0 -12px; border-radius: 12px; }
-.badge img { height: 74px; width: auto; }
+.get { margin-top: 20px; }
+.get-btn { font-size: 1.05rem; padding: 14px 28px; }
+.badges { display: none; align-items: center; gap: 4px; }
+.badges a { border-radius: 10px; }
+.badges img { height: 48px; width: auto; }
+.badges .play-badge { height: 70px; margin: 0 -10px 0 -11px; }
+@media (hover: hover) and (pointer: fine) and (min-width: 561px) {
+  .get-btn { display: none; }
+  .badges { display: flex; }
+}
 
 .shots { padding: 40px 0 8px; }
 .shot-row { list-style: none; padding: 0 0 16px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
@@ -121,9 +130,37 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .wrap { width: calc(100% - 32px); }
-  .top nav a { padding: 8px 9px; }
+  .top nav { gap: 0; }
+  .top nav a { padding: 8px 7px; font-size: .9rem; }
+  .brand { font-size: 1.05rem; }
+  .mark { width: 30px; height: 30px; }
   .app-hero-in { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
   .cols { columns: 1; }
-  .badge img { height: 64px; }
 }
+
+/* what's new and news */
+.whatsnew, .app-news { margin-top: 48px; }
+.whatsnew h2, .app-news h2 { font-size: 1.3rem; margin-bottom: 4px; }
+.whatsnew ul { padding-left: 1.2em; }
+.whatsnew li { margin-bottom: .3em; }
+.meta { color: var(--muted); font-size: .9rem; }
+.news-list { list-style: none; padding: 0; margin: 16px 0 0; }
+.news-list li { padding: 20px 0; border-top: 1px solid var(--line); }
+.news-list li:last-child { border-bottom: 1px solid var(--line); }
+.news-list .meta { margin-bottom: 4px; }
+.news-list h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.news-list li > p:last-child { margin: 0; color: var(--muted); max-width: 44em; }
+.group .news-list { margin-top: 0; }
+.post .crumb { margin-bottom: 12px; }
+.post h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.checked { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: .95rem; }
+.table-wrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.table-wrap table { border-collapse: collapse; min-width: 640px; width: 100%; font-size: .95rem; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.table-wrap tr:last-child > * { border-bottom: 0; }
+.table-wrap thead th { font-size: .85rem; background: #faf9f6; }
+.table-wrap tbody th { font-weight: 600; width: 24%; }
+.table-wrap tbody th, .table-wrap thead th:first-child { position: sticky; left: 0; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+.table-wrap thead th:first-child { background: #faf9f6; }
+@media (max-width: 560px) { .table-wrap tbody th { width: auto; min-width: 118px; } .table-wrap { margin-right: -16px; border-radius: 12px 0 0 12px; } }
