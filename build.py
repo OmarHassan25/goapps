@@ -5,8 +5,9 @@ from html import escape
 from pathlib import Path
 import json
 
-SITE = "https://goapps.example"  # ponytail: placeholder origin, replace once the domain is chosen
-EMAIL = "contact@goapps.example"  # placeholder until the contact address is confirmed
+BASE = "/goapps"  # path the site is served under; "" once it moves to its own domain
+SITE = "https://omarhassan25.github.io" + BASE
+EMAIL = None  # contact address to show; None points people to the Play listings instead
 YEAR = 2026
 ROOT = Path(__file__).parent
 PLAY = "https://play.google.com/store/apps/details?id="
@@ -371,7 +372,7 @@ def privacy():
 <p>Catsdoku is made for children and families. It shows only child-friendly ads that are not personalised.</p>
 
 <h2>Contact</h2>
-<p>Questions about privacy go to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p>Questions about privacy: {contact_line()}</p>
 </article>
 """ + foot())
 
@@ -381,7 +382,7 @@ def contact():
     return (head("Contact | GO Apps", "Email GO Apps about any of our Android apps: support, bugs, refunds, press or privacy questions.", "/contact/", "/img/og-home.png")
             + f"""<article class="wrap prose">
 <h1>Contact</h1>
-<p class="big"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p class="{'big' if EMAIL else 'lede'}">{contact_line()}</p>
 <p>Write to us about bugs, ideas, purchases or privacy. We read every message.</p>
 <h2>To get an answer faster</h2>
 <ul>
@@ -403,7 +404,14 @@ def notfound():
 """ + foot())
 
 
+def contact_line():
+    if EMAIL:
+        return f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+    return f'Use the developer email shown under "App support" on any of our <a href="{DEV_PAGE}">Google Play listings</a>.'
+
+
 def write(rel, text):
+    text = text.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text)
