@@ -2,7 +2,7 @@ title: Latch compared with AppBlock and Stay Focused
 date: 2026-12-18
 app: latch
 tags: comparison
-checked: 2026-12-18
+checked: 2026-12-23
 summary: Three Android app blockers side by side: price, ads, strict mode, website and feed blocking, and what each listing says about permissions.
 ---
 Latch, AppBlock and Stay Focused all block distracting apps on Android. This post compares them using only what each app's own Google Play listing says. If a listing doesn't mention a feature, the table says "Not in listing". That doesn't mean the app lacks it.
@@ -22,7 +22,7 @@ Latch, AppBlock and Stay Focused all block distracting apps on Android. This pos
 | Uninstall protection | Yes, during strict sessions | Not in listing | Yes, with Device Administrator |
 | Accessibility service | Optional, only for feed blocking | Used for content blocking | Optional, for website blocking and statistics |
 | Account | Not needed | Not in listing | Not in listing |
-| Last updated on Google Play | 14 Dec 2026 | 18 Dec 2026 | 18 Dec 2026 |
+| Last updated on Google Play | 19 Dec 2026 | 18 Dec 2026 | 21 Dec 2026 |
 
 ## Which one fits
 
@@ -33,7 +33,7 @@ Latch, AppBlock and Stay Focused all block distracting apps on Android. This pos
 
 ## Sources
 
-Checked on 18 December 2026, on the US Google Play store:
+Checked on 23 December 2026, on the US Google Play store:
 
 - [Latch by GO Apps](https://play.google.com/store/apps/details?id=com.goapps.latch)
 - [AppBlock by MobileSoft](https://play.google.com/store/apps/details?id=cz.mobilesoft.appblock)

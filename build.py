@@ -191,17 +191,17 @@ IOS = {
     "catsdoku": "https://apps.apple.com/app/id6841112950",
 }
 
-# "Updated on" and "What's new" from each Google Play listing, checked 18 December 2026.
+# "Updated on" and "What's new" from each Google Play listing, checked 23 December 2026.
 UPDATES = {
-    "app-lock-pro": ("2026-12-06", "Fixed a crash that could happen after you restart your phone. App Lock now starts protecting your locked apps sooner after the first unlock."),
+    "app-lock-pro": ("2026-12-19", "Fixed a crash that could happen after you restart your phone. App Lock now starts protecting your locked apps sooner after the first unlock."),
     "stardoku": ("2026-12-01", "A new look: a glowing night sky across the whole game. New players get a short introduction to the rules, the map shows your path level by level, and the first levels guide you and explain any wrong star."),
     "toolbox-pro": ("2026-11-10", None),
-    "latch": ("2026-12-14", None),
-    "app-lock": ("2026-12-16", "Samsung phones no longer skip the lock when you open a locked app right after unlocking another. The PIN keypad no longer slips under the navigation bar, App Lock uses less battery in the background, and no ads show when you open the camera, phone or maps."),
+    "latch": ("2026-12-19", "Easier setup: 3 screens, and one sheet to fix whatever is off\nYour first rule in one tap, picked from the apps you use most\nPlainer words in strict mode, and Samsung phones no longer freeze the block"),
+    "app-lock": ("2026-12-23", "Camera and other apps now lock almost instantly on Samsung phones, including One UI 9. App Lock no longer shows the \"displaying over other apps\" notice, and it stays in Recents behind your PIN."),
     "catsdoku": ("2026-11-30", "First release."),
     "hush": ("2026-10-14", None),
-    "wavelauncher": ("2026-12-14", "New Help in Settings: answers about every feature, with search\nFolders: choose a gray or black background in Settings, Home screen\nIcons only: favorites without names\nOne-line notification cards: tap one to read the message\nOption to show the sender next to the app's name\nVibration fixed on phones where the rail's ticks couldn't be felt, plus a \"Stronger vibration\" option"),
-    "auto-redial": ("2026-09-29", None),
+    "wavelauncher": ("2026-12-18", "New weather view: 24 hours, 7 days, wind and humidity\nWidget pages: put a widget anywhere\nWidget stacks: swipe left or right, so lists inside can scroll\nFoldables: two apps per row when unfolded\nNew Help in Settings: answers about every feature, with search\nFolders: choose a gray or black background in Settings, Home screen\nIcons only: favorites without names\nOne-line notification cards: tap one to read the message"),
+    "auto-redial": ("2026-12-18", "New look: three home screens, a keypad and history\nTells a real answer from a busy line or no answer\n0-second wait, a ring limit and a time limit for the session\nPut a saved number on your home screen\nPremium, pay once: no ads, start at a set time on a date or chosen days, keys after an answer, more looks\nFixed redialing that could stop on \"Calling…\""),
     "prayer-times": ("2026-09-26", "Full athan playback with a Stop button, custom athan sounds from your phone, a new Abdul Basit Abdus Samad athan, correct prayer times during daylight saving, and automatic city and method update when you travel."),
     "paper-trick": ("2026-11-09", "First release of the Papertrick Show: 150 trick puzzles across 7 worlds."),
     "directchat": ("2026-02-25", None),
@@ -260,6 +260,15 @@ def shots(a):
     return sorted(p.name for p in d.glob("s*.webp"))
 
 
+LAZY = ' loading="lazy"'
+
+
+def size(a, s):
+    from PIL import Image
+    with Image.open(f"img/{a['slug']}/{s}") as im:
+        return im.size
+
+
 def head(title, desc, path, og_image, extra=""):
     url = SITE + path
     return f"""<!doctype html>
@@ -277,7 +286,10 @@ def head(title, desc, path, og_image, extra=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111419" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
 <link rel="alternate" type="application/rss+xml" title="GO Apps news" href="/feed.xml">
@@ -341,28 +353,34 @@ def get_app(a):
       </div>"""
 
 
-def card(a):
-    return f"""<li class="card" style="--accent:{a['accent']}">
-  <img class="icon" src="/img/{a['slug']}/icon.webp" width="64" height="64" alt="" loading="lazy">
-  <div>
-    <h3><a class="stretch" {store_attrs(a)}>{escape(a['name'])}<span class="sr">, open in your app store</span></a></h3>
+def row(a):
+    name = escape(a["name"])
+    return f"""<li class="row" style="--accent:{a['accent']}">
+  <img class="icon" src="/img/{a['slug']}/icon.webp" width="56" height="56" alt="" loading="lazy">
+  <div class="row-text">
+    <h3><a class="stretch" {store_attrs(a)}>{name}<span class="sr">, open in your app store</span></a></h3>
     <p>{escape(a['tagline'])}</p>
-    <p class="card-foot"><span>{platforms(a)}</span> <a class="more-link" href="/apps/{a['slug']}/">About the app<span class="sr">: {escape(a['name'])}</span></a></p>
   </div>
+  <p class="row-os">{platforms(a)}</p>
+  <a class="row-more" href="/apps/{a['slug']}/">About<span class="sr"> {name}</span></a>
 </li>"""
 
 
+FEATURED = ["auto-redial", "latch", "wavelauncher", "hush", "stardoku", "app-lock", "paper-trick", "catsdoku"]
+
+
 def home():
-    icons = "".join(
-        f'<a href="/apps/{a["slug"]}/" style="--accent:{a["accent"]}"><img src="/img/{a["slug"]}/icon.webp" width="96" height="96" alt="{escape(a["name"])}"></a>'
-        for a in APPS)
+    screens = "".join(
+        f"""<li style="--accent:{BY_SLUG[s]['accent']}"><a href="/apps/{s}/"><img src="/img/{s}/thumb.webp" alt="" width="315" height="560"{' loading="lazy"' if i > 3 else ''}>
+<span class="cap"><img src="/img/{s}/icon.webp" width="28" height="28" alt="">{escape(BY_SLUG[s]['name'])}</span></a></li>"""
+        for i, s in enumerate(FEATURED))
     sections = ""
     for key, title, blurb in GROUPS:
-        items = "\n".join(card(a) for a in APPS if a["group"] == key)
-        sections += f"""<section class="group" aria-labelledby="g-{key}">
-  <div class="group-head"><h2 id="g-{key}">{title}</h2><p>{blurb}</p></div>
-  <ul class="cards">
-{items}
+        apps = [a for a in APPS if a["group"] == key]
+        sections += f"""<section class="idx-group" id="g-{key}" aria-labelledby="h-{key}">
+  <div class="idx-head"><h2 id="h-{key}">{title}</h2><p>{blurb}</p></div>
+  <ul class="rows">
+{chr(10).join(row(a) for a in apps)}
   </ul>
 </section>
 """
@@ -373,18 +391,18 @@ def home():
                  f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
             + f"""<section class="hero">
   <div class="wrap hero-in">
-    <div class="hero-text">
-      <h1>Android apps that lock, block, redial and solve.</h1>
+    <h1>Android apps that lock, block, redial and solve.</h1>
+    <div class="hero-side">
       <p class="lede">GO Apps publishes {len(APPS)} apps on Google Play, {len(IOS)} of them also on the App Store. Most work offline, need no account and keep what you do on your phone.</p>
-      <p class="hero-links"><a class="btn" href="#apps">See all apps</a> <a class="link" href="{DEV_PAGE}">GO Apps on Google Play</a></p>
+      <p class="hero-links"><a class="btn" href="#apps">See all {len(APPS)} apps</a> <a class="link" href="{DEV_PAGE}">GO Apps on Google Play</a></p>
     </div>
-    <div class="shelf" aria-label="App icons">{icons}</div>
   </div>
+  <ul class="screens" aria-label="Screens from our apps">{screens}</ul>
 </section>
-<div class="wrap" id="apps">
+<div class="wrap index" id="apps">
 {sections}</div>
-<section class="wrap group" aria-labelledby="g-news">
-  <div class="group-head"><h2 id="g-news">News and updates</h2><p><a href="/news/">All posts</a></p></div>
+<section class="wrap idx-group" aria-labelledby="h-news">
+  <div class="idx-head"><h2 id="h-news">News and updates</h2><p><a href="/news/">All posts</a> or <a href="/feed.xml">RSS</a></p></div>
   <ul class="news-list">{"".join(post_item(p) for p in POSTS[:3])}</ul>
 </section>
 """ + foot())
@@ -407,7 +425,7 @@ def app_news(a):
 
 
 def post_item(p):
-    return f"""<li><p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time> · {escape(BY_SLUG[p['app']]['name'])} · {escape(', '.join(p['tags']))}</p>
+    return f"""<li><p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time><span>{escape(BY_SLUG[p['app']]['name'])}</span><span class="tag">{escape(', '.join(p['tags']))}</span></p>
 <h3><a href="/news/{p['slug']}/">{inline(p['title'])}</a></h3><p>{escape(p['summary'])}</p></li>"""
 
 
@@ -432,7 +450,7 @@ def post_page(p):
             + f"""<article class="wrap prose post">
 <p class="crumb"><a href="/news/">News and updates</a></p>
 <h1>{inline(p['title'])}</h1>
-<p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time> · <a href="/apps/{a['slug']}/">{escape(a['name'])}</a> · {escape(', '.join(p['tags']))}</p>
+<p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time><a href="/apps/{a['slug']}/">{escape(a['name'])}</a><span class="tag">{escape(', '.join(p['tags']))}</span></p>
 {checked}
 {p['html']}
 </article>
@@ -464,7 +482,7 @@ def feed():
 
 def app_page(a):
     imgs = "".join(
-        f'<li><img src="/img/{a["slug"]}/{s}" alt="{escape(a["name"])} screenshot {i} of {len(shots(a))}" loading="lazy" height="960"></li>'
+        f'<li><img src="/img/{a["slug"]}/{s}" alt="{escape(a["name"])} screenshot {i} of {len(shots(a))}" width="{size(a, s)[0]}" height="{size(a, s)[1]}"{LAZY if i > 3 else ""}></li>'
         for i, s in enumerate(shots(a), 1))
     feats = "".join(f"<li>{escape(f)}</li>" for f in a["features"])
     group = next(g for g in GROUPS if g[0] == a["group"])
@@ -478,13 +496,14 @@ def app_page(a):
                  f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
             + f"""<section class="app-hero" style="--accent:{a['accent']}">
   <div class="wrap app-hero-in">
-    <img class="app-icon" src="/img/{a['slug']}/icon.webp" width="128" height="128" alt="">
-    <div>
+    <div class="app-hero-text">
+      <img class="app-icon" src="/img/{a['slug']}/icon.webp" width="112" height="112" alt="">
       <p class="crumb"><a href="/#g-{a['group']}">{group[1]}</a></p>
       <h1>{escape(a['full'])}</h1>
       <p class="lede">{escape(a['tagline'])}</p>
       {get_app(a)}
     </div>
+    <img class="hero-shot" src="/img/{a['slug']}/thumb.webp" width="315" height="560" alt="{escape(a['name'])} main screen">
   </div>
 </section>
 <section class="shots" aria-label="Screenshots">
@@ -510,8 +529,8 @@ def app_page(a):
 </div>
 <section class="wrap more" aria-labelledby="more">
   <h2 id="more">Related apps</h2>
-  <ul class="cards">
-{chr(10).join(card(b) for b in more)}
+  <ul class="rows">
+{chr(10).join(row(b) for b in more)}
   </ul>
 </section>
 """ + foot())

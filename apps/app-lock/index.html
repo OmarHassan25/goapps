@@ -13,7 +13,10 @@
 <meta property="og:url" content="https://omarhassan25.github.io/goapps/apps/app-lock/">
 <meta property="og:image" content="https://omarhassan25.github.io/goapps/img/app-lock/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111419" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/goapps/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/goapps/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/goapps/css/site.css">
 <link rel="alternate" type="application/rss+xml" title="GO Apps news" href="/goapps/feed.xml">
@@ -36,8 +39,8 @@
 <main id="main">
 <section class="app-hero" style="--accent:#6f5bf0">
   <div class="wrap app-hero-in">
-    <img class="app-icon" src="/goapps/img/app-lock/icon.webp" width="128" height="128" alt="">
-    <div>
+    <div class="app-hero-text">
+      <img class="app-icon" src="/goapps/img/app-lock/icon.webp" width="112" height="112" alt="">
       <p class="crumb"><a href="/goapps/#g-privacy">Privacy and focus</a></p>
       <h1>App Lock: Lock Apps &amp; Vault</h1>
       <p class="lede">Lock apps with a PIN, pattern or fingerprint, and hide photos and notifications.</p>
@@ -46,24 +49,25 @@
         <div class="badges"><a href="https://play.google.com/store/apps/details?id=com.lock.appslocker"><img class="play-badge" src="/goapps/img/google-play-badge.png" width="646" height="250" alt="Get App Lock on Google Play"></a></div>
       </div>
     </div>
+    <img class="hero-shot" src="/goapps/img/app-lock/thumb.webp" width="315" height="560" alt="App Lock main screen">
   </div>
 </section>
 <section class="shots" aria-label="Screenshots">
-  <ul class="wrap shot-row" tabindex="0"><li><img src="/goapps/img/app-lock/s1.webp" alt="App Lock screenshot 1 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/app-lock/s2.webp" alt="App Lock screenshot 2 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/app-lock/s3.webp" alt="App Lock screenshot 3 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/app-lock/s4.webp" alt="App Lock screenshot 4 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/app-lock/s5.webp" alt="App Lock screenshot 5 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/app-lock/s6.webp" alt="App Lock screenshot 6 of 6" loading="lazy" height="960"></li></ul>
+  <ul class="wrap shot-row" tabindex="0"><li><img src="/goapps/img/app-lock/s1.webp" alt="App Lock screenshot 1 of 6" width="540" height="960"></li><li><img src="/goapps/img/app-lock/s2.webp" alt="App Lock screenshot 2 of 6" width="540" height="960"></li><li><img src="/goapps/img/app-lock/s3.webp" alt="App Lock screenshot 3 of 6" width="540" height="960"></li><li><img src="/goapps/img/app-lock/s4.webp" alt="App Lock screenshot 4 of 6" width="540" height="960" loading="lazy"></li><li><img src="/goapps/img/app-lock/s5.webp" alt="App Lock screenshot 5 of 6" width="540" height="960" loading="lazy"></li><li><img src="/goapps/img/app-lock/s6.webp" alt="App Lock screenshot 6 of 6" width="540" height="960" loading="lazy"></li></ul>
 </section>
 <div class="wrap app-body">
   <section class="about">
     <h2>What it does</h2>
     <p>App Lock puts a lock screen in front of the apps you choose, so your chats, gallery and banking apps stay private when someone else holds your phone. It also keeps photos and files in a vault that only opens inside the app.</p>
     <ul class="ticks"><li>Lock any app with a PIN, pattern or fingerprint, or lock a whole group at once</li><li>Hide what an app shows in its notifications</li><li>Daily time limits for the apps that pull you in</li><li>An encrypted vault for photos, videos, documents and audio</li><li>Intruder selfie: a photo of anyone who enters a wrong PIN</li><li>Skip the lock on trusted Wi-Fi or Bluetooth, like at home or in your car</li></ul>
-    <div class="whatsnew"><h2>What's new</h2><p class="meta">Google Play update of 16 December 2026</p><p>Samsung phones no longer skip the lock when you open a locked app right after unlocking another. The PIN keypad no longer slips under the navigation bar, App Lock uses less battery in the background, and no ads show when you open the camera, phone or maps.</p></div>
+    <div class="whatsnew"><h2>What's new</h2><p class="meta">Google Play update of 23 December 2026</p><p>Camera and other apps now lock almost instantly on Samsung phones, including One UI 9. App Lock no longer shows the &quot;displaying over other apps&quot; notice, and it stays in Recents behind your PIN.</p></div>
     
   </section>
   <aside class="facts" aria-label="Details">
     <dl>
       <dt>Price</dt><dd>Free with ads. Premium is a one-time purchase that removes ads and unlocks every feature.</dd>
       <dt>Platform</dt><dd>Android, from Google Play</dd>
-      <dt>Last updated</dt><dd>16 December 2026</dd>
+      <dt>Last updated</dt><dd>23 December 2026</dd>
       <dt>Package</dt><dd><code>com.lock.appslocker</code></dd>
       <dt>Privacy</dt><dd><a href="https://sites.google.com/view/applock-privacy/home">App Lock privacy policy</a></dd>
     </dl>
@@ -71,30 +75,33 @@
 </div>
 <section class="wrap more" aria-labelledby="more">
   <h2 id="more">Related apps</h2>
-  <ul class="cards">
-<li class="card" style="--accent:#e0a21a">
-  <img class="icon" src="/goapps/img/app-lock-pro/icon.webp" width="64" height="64" alt="" loading="lazy">
-  <div>
+  <ul class="rows">
+<li class="row" style="--accent:#e0a21a">
+  <img class="icon" src="/goapps/img/app-lock-pro/icon.webp" width="56" height="56" alt="" loading="lazy">
+  <div class="row-text">
     <h3><a class="stretch" href="https://play.google.com/store/apps/details?id=com.lock.appslocker.pro">App Lock Pro<span class="sr">, open in your app store</span></a></h3>
     <p>Every App Lock feature for one price, with no ads and no in-app purchases.</p>
-    <p class="card-foot"><span>Android</span> <a class="more-link" href="/goapps/apps/app-lock-pro/">About the app<span class="sr">: App Lock Pro</span></a></p>
   </div>
+  <p class="row-os">Android</p>
+  <a class="row-more" href="/goapps/apps/app-lock-pro/">About<span class="sr"> App Lock Pro</span></a>
 </li>
-<li class="card" style="--accent:#7a52f2">
-  <img class="icon" src="/goapps/img/latch/icon.webp" width="64" height="64" alt="" loading="lazy">
-  <div>
+<li class="row" style="--accent:#7a52f2">
+  <img class="icon" src="/goapps/img/latch/icon.webp" width="56" height="56" alt="" loading="lazy">
+  <div class="row-text">
     <h3><a class="stretch" href="https://play.google.com/store/apps/details?id=com.goapps.latch" data-ios="https://apps.apple.com/app/id6825939547">Latch<span class="sr">, open in your app store</span></a></h3>
     <p>Block apps, Shorts and Reels on a schedule or a time limit.</p>
-    <p class="card-foot"><span>Android and iPhone</span> <a class="more-link" href="/goapps/apps/latch/">About the app<span class="sr">: Latch</span></a></p>
   </div>
+  <p class="row-os">Android and iPhone</p>
+  <a class="row-more" href="/goapps/apps/latch/">About<span class="sr"> Latch</span></a>
 </li>
-<li class="card" style="--accent:#2fbfa0">
-  <img class="icon" src="/goapps/img/hush/icon.webp" width="64" height="64" alt="" loading="lazy">
-  <div>
+<li class="row" style="--accent:#2fbfa0">
+  <img class="icon" src="/goapps/img/hush/icon.webp" width="56" height="56" alt="" loading="lazy">
+  <div class="row-text">
     <h3><a class="stretch" href="https://play.google.com/store/apps/details?id=com.goapps.hush">Hush<span class="sr">, open in your app store</span></a></h3>
     <p>Mute spam notifications, calm group chats and get the rest in a digest.</p>
-    <p class="card-foot"><span>Android</span> <a class="more-link" href="/goapps/apps/hush/">About the app<span class="sr">: Hush</span></a></p>
   </div>
+  <p class="row-os">Android</p>
+  <a class="row-more" href="/goapps/apps/hush/">About<span class="sr"> Hush</span></a>
 </li>
   </ul>
 </section>

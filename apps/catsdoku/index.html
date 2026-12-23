@@ -13,7 +13,10 @@
 <meta property="og:url" content="https://omarhassan25.github.io/goapps/apps/catsdoku/">
 <meta property="og:image" content="https://omarhassan25.github.io/goapps/img/catsdoku/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111419" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/goapps/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/goapps/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/goapps/css/site.css">
 <link rel="alternate" type="application/rss+xml" title="GO Apps news" href="/goapps/feed.xml">
@@ -36,8 +39,8 @@
 <main id="main">
 <section class="app-hero" style="--accent:#f08a5d">
   <div class="wrap app-hero-in">
-    <img class="app-icon" src="/goapps/img/catsdoku/icon.webp" width="128" height="128" alt="">
-    <div>
+    <div class="app-hero-text">
+      <img class="app-icon" src="/goapps/img/catsdoku/icon.webp" width="112" height="112" alt="">
       <p class="crumb"><a href="/goapps/#g-games">Puzzle games</a></p>
       <h1>Catsdoku: Cat Logic Puzzle</h1>
       <p class="lede">Find a home for every cat. A logic puzzle for children and families.</p>
@@ -46,10 +49,11 @@
         <div class="badges"><a href="https://play.google.com/store/apps/details?id=com.goapps.catsdoku"><img class="play-badge" src="/goapps/img/google-play-badge.png" width="646" height="250" alt="Get Catsdoku on Google Play"></a><a href="https://apps.apple.com/app/id6841112950"><img src="/goapps/img/app-store-badge.svg" width="120" height="40" alt="Download Catsdoku on the App Store"></a></div>
       </div>
     </div>
+    <img class="hero-shot" src="/goapps/img/catsdoku/thumb.webp" width="315" height="560" alt="Catsdoku main screen">
   </div>
 </section>
 <section class="shots" aria-label="Screenshots">
-  <ul class="wrap shot-row" tabindex="0"><li><img src="/goapps/img/catsdoku/s1.webp" alt="Catsdoku screenshot 1 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/catsdoku/s2.webp" alt="Catsdoku screenshot 2 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/catsdoku/s3.webp" alt="Catsdoku screenshot 3 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/catsdoku/s4.webp" alt="Catsdoku screenshot 4 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/catsdoku/s5.webp" alt="Catsdoku screenshot 5 of 6" loading="lazy" height="960"></li><li><img src="/goapps/img/catsdoku/s6.webp" alt="Catsdoku screenshot 6 of 6" loading="lazy" height="960"></li></ul>
+  <ul class="wrap shot-row" tabindex="0"><li><img src="/goapps/img/catsdoku/s1.webp" alt="Catsdoku screenshot 1 of 6" width="480" height="960"></li><li><img src="/goapps/img/catsdoku/s2.webp" alt="Catsdoku screenshot 2 of 6" width="480" height="960"></li><li><img src="/goapps/img/catsdoku/s3.webp" alt="Catsdoku screenshot 3 of 6" width="480" height="960"></li><li><img src="/goapps/img/catsdoku/s4.webp" alt="Catsdoku screenshot 4 of 6" width="480" height="960" loading="lazy"></li><li><img src="/goapps/img/catsdoku/s5.webp" alt="Catsdoku screenshot 5 of 6" width="480" height="960" loading="lazy"></li><li><img src="/goapps/img/catsdoku/s6.webp" alt="Catsdoku screenshot 6 of 6" width="480" height="960" loading="lazy"></li></ul>
 </section>
 <div class="wrap app-body">
   <section class="about">
@@ -71,22 +75,24 @@
 </div>
 <section class="wrap more" aria-labelledby="more">
   <h2 id="more">Related apps</h2>
-  <ul class="cards">
-<li class="card" style="--accent:#5a2fc0">
-  <img class="icon" src="/goapps/img/stardoku/icon.webp" width="64" height="64" alt="" loading="lazy">
-  <div>
+  <ul class="rows">
+<li class="row" style="--accent:#5a2fc0">
+  <img class="icon" src="/goapps/img/stardoku/icon.webp" width="56" height="56" alt="" loading="lazy">
+  <div class="row-text">
     <h3><a class="stretch" href="https://play.google.com/store/apps/details?id=app.kawkaba" data-ios="https://apps.apple.com/app/id6838046446">Stardoku<span class="sr">, open in your app store</span></a></h3>
     <p>A star logic puzzle. Solve 336 levels to light up 28 real constellations.</p>
-    <p class="card-foot"><span>Android and iPhone</span> <a class="more-link" href="/goapps/apps/stardoku/">About the app<span class="sr">: Stardoku</span></a></p>
   </div>
+  <p class="row-os">Android and iPhone</p>
+  <a class="row-more" href="/goapps/apps/stardoku/">About<span class="sr"> Stardoku</span></a>
 </li>
-<li class="card" style="--accent:#c0392b">
-  <img class="icon" src="/goapps/img/paper-trick/icon.webp" width="64" height="64" alt="" loading="lazy">
-  <div>
+<li class="row" style="--accent:#c0392b">
+  <img class="icon" src="/goapps/img/paper-trick/icon.webp" width="56" height="56" alt="" loading="lazy">
+  <div class="row-text">
     <h3><a class="stretch" href="https://play.google.com/store/apps/details?id=com.goapps.papertrick">Paper Trick<span class="sr">, open in your app store</span></a></h3>
     <p>A paper theatre where the host lies. Outsmart him in 150 trick puzzles.</p>
-    <p class="card-foot"><span>Android</span> <a class="more-link" href="/goapps/apps/paper-trick/">About the app<span class="sr">: Paper Trick</span></a></p>
   </div>
+  <p class="row-os">Android</p>
+  <a class="row-more" href="/goapps/apps/paper-trick/">About<span class="sr"> Paper Trick</span></a>
 </li>
   </ul>
 </section>

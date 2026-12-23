@@ -4,7 +4,7 @@ app: auto-redial
 tags: release
 summary: Version 1.3.0 tells a real answer from a busy line, adds a ring limit and a session time limit, and brings an optional one-time Premium purchase.
 ---
-Auto Redial Pro 1.3.0 is the biggest update since the app came out. We sent it to Google Play on 18 December 2026, and it reaches phones once Google's review is done.
+Auto Redial Pro 1.3.0 is the biggest update since the app came out. It has been on Google Play since 18 December 2026.
 
 ## What changed
 
