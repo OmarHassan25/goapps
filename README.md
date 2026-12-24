@@ -6,7 +6,7 @@ Static site for the GO Apps developer account on Google Play. Plain HTML and CSS
 
 Live at https://getgoapps.com/ (GitHub Pages, from the `main` branch). DNS is at Cloudflare; `CNAME` holds the domain.
 
-`app-ads.txt` must stay at the site root: AdMob reads it from the developer website set in Play Console. Set `EMAIL` to show a contact address; while it is `None`, the contact page points people to the developer email on the Play listings.
+`app-ads.txt` must stay at the site root: AdMob reads it from the developer website set in Play Console. `EMAIL` in `build.py` is the contact address shown on the site.
 
 Then run `python3 build.py` and commit the regenerated pages.
 
@@ -65,3 +65,7 @@ App pages also show `img/<app>/ios*.webp` as an "On iPhone" row (App Store scree
 ## app-ads.txt
 
 `app-ads.txt` combines the files the apps used before (`admob-app-id-8092602631.web.app` and `p1fd8eeb3.app-ads-txt.com`). AdMob reads it from the website set in each app's Play listing. Add new ad partners here.
+
+## Privacy policies
+
+The text of each app's policy is in `policies/<slug>.html` and is served at `/privacy/<slug>/`. Google Play and the App Store link there, so never rename or remove a page. When an app changes its SDKs or permissions, update its policy and its date.

@@ -35,8 +35,7 @@ APPS = [
                    "An encrypted vault for photos, videos, documents and audio",
                    "Intruder selfie: a photo of anyone who enters a wrong PIN",
                    "Skip the lock on trusted Wi-Fi or Bluetooth, like at home or in your car"],
-         price="Free with ads. Premium is a one-time purchase that removes ads and unlocks every feature.",
-         privacy="https://sites.google.com/view/applock-privacy/home"),
+         price="Free with ads. Premium is a one-time purchase that removes ads and unlocks every feature."),
     dict(slug="app-lock-pro", name="App Lock Pro", full="App Lock Pro: Lock & Vault", pkg="com.lock.appslocker.pro",
          group="privacy", accent="#e0a21a",
          tagline="Every App Lock feature for one price, with no ads and no in-app purchases.",
@@ -47,8 +46,7 @@ APPS = [
                    "An encrypted vault with no file limit",
                    "Intruder selfie with email alerts, and an alarm after repeated wrong attempts",
                    "Your own lock colour and wallpaper"],
-         price="Paid app. No ads and no in-app purchases.",
-         privacy="https://sites.google.com/view/applock-privacy/home"),
+         price="Paid app. No ads and no in-app purchases."),
     dict(slug="latch", name="Latch", full="Latch: App Blocker & Focus", pkg="com.goapps.latch",
          group="privacy", accent="#7a52f2",
          tagline="Block apps, Shorts and Reels on a schedule or a time limit.",
@@ -59,8 +57,7 @@ APPS = [
                    "Daily time limits, launch limits and a pause before an app opens",
                    "A health check that tells you when protection drops, with fixes for Samsung, Xiaomi, Oppo and other phones",
                    "No account and no ads"],
-         price="Free for up to 3 blocked apps. Latch Pro adds unlimited rules, time limits and feed blocking.",
-         privacy="https://omarhassan25.github.io/latch-privacy"),
+         price="Free for up to 3 blocked apps. Latch Pro adds unlimited rules, time limits and feed blocking."),
     dict(slug="hush", name="Hush", full="Hush: Notification Cleaner", pkg="com.goapps.hush",
          group="privacy", accent="#2fbfa0",
          tagline="Mute spam notifications, calm group chats and get the rest in a digest.",
@@ -71,8 +68,7 @@ APPS = [
                    "Low-priority notifications arrive together at times you pick",
                    "Quiet hours, with calls from VIP contacts still ringing",
                    "A searchable history that keeps messages the sender deleted"],
-         price="Free, with no ads. Hush Pro is a one-time purchase for custom rules and more digests.",
-         privacy="https://omarhassan25.github.io/hush-site/privacy.html"),
+         price="Free, with no ads. Hush Pro is a one-time purchase for custom rules and more digests."),
 
     dict(slug="auto-redial", name="Auto Redial Pro", full="Auto Redial Pro", pkg="com.goapps.autoredial",
          group="tools", accent="#2f5fe0",
@@ -86,7 +82,6 @@ APPS = [
                    "Pause, resume or stop from the notification",
                    "In 13 languages, including Arabic, Hindi, Japanese and Turkish"],
          price="Free with ads. Premium is a one-time purchase that removes ads and adds scheduled starts and unlimited saved numbers.",
-         privacy="https://doc-hosting.flycricket.io/auto-dialer/cb00f28a-5f9c-4138-ada8-4b3fa6ced058/privacy",
          local_shots=True),
     dict(slug="directchat", name="DirectChat", full="DirectChat - Quick Message", pkg="com.goapps.directchat",
          group="tools", accent="#7b2ff0",
@@ -97,8 +92,7 @@ APPS = [
                    "Write a message now and get a reminder when it's time to send it",
                    "A list of numbers you messaged recently",
                    "A small app that asks for few permissions"],
-         price="Free with ads.",
-         privacy="https://direct-chat-e486a.web.app/privacy-policy.html"),
+         price="Free with ads."),
     dict(slug="wavelauncher", name="WaveLauncher", full="WaveLauncher One-Hand Launcher", pkg="com.goapps.wavelauncher",
          group="tools", accent="#2fb88f",
          tagline="A minimal home screen that puts every app within reach of one thumb.",
@@ -109,8 +103,7 @@ APPS = [
                    "Search apps, shortcuts and contacts, with quick math",
                    "Work profile and Private Space support",
                    "No ads and no account"],
-         price="Free, with no ads. WaveLauncher Pro is an optional subscription with a 7-day free trial.",
-         privacy="https://wave-launcher-4bee4.web.app/privacy"),
+         price="Free, with no ads. WaveLauncher Pro is an optional subscription with a 7-day free trial."),
     dict(slug="toolbox-pro", name="ToolBox Pro", full="ToolBox Pro: All-in-One Tools", pkg="com.toolboxpro.app",
          group="tools", accent="#4b3fe0",
          tagline="More than 110 calculators, converters and phone tests in one app.",
@@ -121,8 +114,7 @@ APPS = [
                    "Flashlight, compass, bubble level, ruler and sound meter",
                    "QR code scanner and generator, stopwatch and Pomodoro timer",
                    "Developer tools: JSON formatter, Base64, hashes, JWT and regex"],
-         price="Free with ads. Pro is a one-time purchase, not a subscription.",
-         privacy="https://doc-hosting.flycricket.io/toolbox-pro/1f6b06d0-cb85-4b57-a3af-0bcf8d9056ce/privacy"),
+         price="Free with ads. Pro is a one-time purchase, not a subscription."),
     dict(slug="apk-extractor", name="APK Extractor", full="APK Extractor", pkg="com.usefulapps.apkextractor",
          group="tools", accent="#2f6fd6",
          tagline="Save any installed app as an APK to back it up, share it or reinstall it later.",
@@ -132,8 +124,7 @@ APPS = [
                    "See each app's version, size, target SDK, install date and permissions",
                    "Search, filter and sort your apps",
                    "Pro: back up many apps at once, auto-backup on install or update, and version history"],
-         price="Free with ads. Pro is a one-time purchase.",
-         privacy="https://doc-hosting.flycricket.io/apk-extractor/8723cb37-d971-4255-9f7c-6ae179ebf8fd/privacy"),
+         price="Free with ads. Pro is a one-time purchase."),
     dict(slug="prayer-times", name="Muslim Prayer Times", full="Muslim Prayer Times: Qibla", pkg="com.islamic.goapps.prayertimes",
          group="tools", accent="#c9a43a",
          tagline="Prayer times for where you are, Azan alerts and a Qibla compass.",
@@ -144,8 +135,7 @@ APPS = [
                    "A prayer tracker to log your daily prayers",
                    "Zakat calculator and reminders",
                    "Hijri calendar with Islamic dates"],
-         price="Free, with in-app purchases.",
-         privacy="https://pages.flycricket.io/islamic-prayer-times/privacy.html"),
+         price="Free, with in-app purchases."),
 
     dict(slug="stardoku", name="Stardoku", full="Stardoku: Star Logic Puzzle", pkg="app.kawkaba",
          group="games", accent="#5a2fc0",
@@ -156,8 +146,7 @@ APPS = [
                    "Black holes, number clues and two-star boards in later levels",
                    "A daily puzzle that is the same for every player",
                    "Plays offline with no account"],
-         price="Free with ads.",
-         privacy="https://omarhassan25.github.io/kawkaba-privacy/"),
+         price="Free with ads."),
     dict(slug="catsdoku", name="Catsdoku", full="Catsdoku: Cat Logic Puzzle", pkg="com.goapps.catsdoku",
          group="games", accent="#f08a5d",
          tagline="Find a home for every cat. A logic puzzle for children and families.",
@@ -167,8 +156,7 @@ APPS = [
                    "Hints that place the next cat and say why",
                    "A new daily puzzle every day",
                    "Plays in English and Arabic, offline, with no sign-in"],
-         price="Free with child-friendly, non-personalised ads. One purchase removes the ads between levels.",
-         privacy="https://omarhassan25.github.io/catsdoku-privacy/"),
+         price="Free with child-friendly, non-personalised ads. One purchase removes the ads between levels."),
     dict(slug="paper-trick", name="Paper Trick", full="Paper Trick", pkg="com.goapps.papertrick",
          group="games", accent="#c0392b",
          tagline="A paper theatre where the host lies. Outsmart him in 150 trick puzzles.",
@@ -178,8 +166,7 @@ APPS = [
                    "Three hints per level, from a nudge to the full answer",
                    "No pixel hunting and no luck",
                    "Works offline once installed"],
-         price="Free with ads. Hints can also be earned by watching an ad you choose.",
-         privacy="https://omarhassan25.github.io/papertrick-privacy/"),
+         price="Free with ads. Hints can also be earned by watching an ad you choose."),
 ]
 BY_SLUG = {a["slug"]: a for a in APPS}
 
@@ -585,7 +572,7 @@ def app_page(a):
       <dt>Platform</dt><dd>{"Android, from Google Play. iPhone and iPad, from the App Store." if a["slug"] in IOS else "Android, from Google Play"}</dd>
       <dt>Last updated</dt><dd>{nice_date(UPDATES[a["slug"]][0])}</dd>
       <dt>Package</dt><dd><code>{a['pkg']}</code></dd>
-      <dt>Privacy</dt><dd><a href="{a['privacy']}">{escape(a['name'])} privacy policy</a></dd>
+      <dt>Privacy</dt><dd><a href="/privacy/{a['slug']}/">{escape(a['name'])} privacy policy</a></dd>
     </dl>
   </aside>
 </div>
@@ -600,7 +587,7 @@ def app_page(a):
 
 def privacy():
     rows = "".join(
-        f'<tr><th scope="row"><a href="/apps/{a["slug"]}/">{escape(a["name"])}</a></th><td><a href="{a["privacy"]}">Read the policy<span class="sr"> for {escape(a["name"])}</span></a></td></tr>'
+        f'<tr><th scope="row"><a href="/apps/{a["slug"]}/">{escape(a["name"])}</a></th><td><a href="/privacy/{a["slug"]}/">Read the policy<span class="sr"> for {escape(a["name"])}</span></a></td></tr>'
         for a in APPS)
     return (head("Privacy policy | GO Apps", "How GO Apps and this website handle your data, with links to the privacy policy of each app.", "/privacy/", "/img/og-home.png")
             + f"""<article class="wrap prose">
@@ -613,11 +600,11 @@ def privacy():
 <p>Links to Google Play take you to Google's site, where <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies.</p>
 
 <h2>Our apps</h2>
-<p>Each app has its own privacy policy, because each one asks for different permissions and some show ads. The policy for an app is also linked from its Google Play listing. In short:</p>
+<p>Each app has its own privacy policy, because each one asks for different permissions and some show ads. The policy for an app is also linked from its store listing. In short:</p>
 <ul>
   <li>We do not sell personal data.</li>
   <li>Apps that show ads use Google AdMob, which may collect your device's advertising ID. Each app's policy lists what it collects.</li>
-  <li>Purchases go through Google Play. We never see your card details.</li>
+  <li>Purchases go through Google Play or the App Store. We never see your card details.</li>
 </ul>
 
 <h2>Policy for each app</h2>
@@ -632,6 +619,16 @@ def privacy():
 <h2>Contact</h2>
 <p>Questions about privacy: {contact_line()}</p>
 </article>
+""" + foot())
+
+
+def policy(a):
+    body = (ROOT / "policies" / f"{a['slug']}.html").read_text()
+    return (head(f"{a['name']} privacy policy | GO Apps", f"What {a['name']} collects, what stays on your phone, which permissions it uses and how to contact us.", f"/privacy/{a['slug']}/", "/img/og-home.png")
+            + f"""<article class="wrap prose policy">
+<p class="crumb"><a href="/apps/{a['slug']}/"><img src="/img/{a['slug']}/icon.webp" width="28" height="28" alt="">{escape(a['name'])}</a></p>
+<h1>{escape(a['name'])} privacy policy</h1>
+{body}</article>
 """ + foot())
 
 
@@ -692,6 +689,8 @@ if __name__ == "__main__":
     for a in APPS:
         write(f"apps/{a['slug']}/index.html", app_page(a))
     write("privacy/index.html", privacy())
+    for a in APPS:
+        write(f"privacy/{a['slug']}/index.html", policy(a))
     write("contact/index.html", contact())
     write("404.html", notfound())
     write("news/index.html", news_index())
@@ -699,7 +698,7 @@ if __name__ == "__main__":
         write(f"news/{p['slug']}/index.html", post_page(p))
     (ROOT / "feed.xml").write_text(feed())
     assert set(UPDATES) == set(HOWTO) == set(BY_SLUG) and set(IOS) <= set(BY_SLUG)
-    urls = ["/", "/news/", "/privacy/", "/contact/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/news/{p['slug']}/" for p in POSTS]
+    urls = ["/", "/news/", "/privacy/", "/contact/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/privacy/{a['slug']}/" for a in APPS] + [f"/news/{p['slug']}/" for p in POSTS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

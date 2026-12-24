@@ -231,3 +231,15 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
   .table-wrap { margin-right: -16px; border-radius: 12px 0 0 12px; }
   .table-wrap tbody th { width: auto; min-width: 118px; }
 }
+
+/* App privacy policies */
+.policy .crumb a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.policy .crumb img { border-radius: 7px; }
+.policy h3 { font-size: 1.12rem; margin: 1.4em 0 .4em; }
+.policy table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.4em; }
+.policy th, .policy td { text-align: start; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+.policy section { margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--line); }
+.policy [dir="rtl"], .policy [lang="ar"] { font-family: system-ui, "Geeza Pro", "Noto Sans Arabic", sans-serif; letter-spacing: 0; }
+.policy [dir="rtl"] :is(h2, h3) { font-family: inherit; letter-spacing: 0; }
+.policy [dir="rtl"] ul { padding: 0 1.2em 0 0; }
+.policy { overflow-wrap: break-word; }
