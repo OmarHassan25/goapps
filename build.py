@@ -220,6 +220,24 @@ def inline(t):
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
 
 
+def dims(src):
+    from PIL import Image
+    with Image.open(ROOT / src.lstrip("/")) as im:
+        return im.size
+
+
+def gallery(lines):
+    """Lines like ![alt](/img/x.webp) Caption with [links](url), shown as one row of screenshots."""
+    items = ""
+    for l in lines:
+        m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)\s*(.*)", l)
+        alt, src, cap = m.groups()
+        w, h = dims(src)
+        items += (f'<li><figure><img src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy">'
+                  + (f"<figcaption>{inline(cap)}</figcaption>" if cap else "") + "</figure></li>")
+    return f'<ul class="gallery" tabindex="0">{items}</ul>'
+
+
 def markdown(text):
     """The small Markdown subset the posts use: ## headings, - lists, | tables, paragraphs, links, bold."""
     out = []
@@ -229,6 +247,8 @@ def markdown(text):
             out.append(f"<h2>{inline(lines[0][3:])}</h2>")
         elif all(l.startswith("- ") for l in lines):
             out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(l.startswith("![") for l in lines):
+            out.append(gallery(lines))
         elif lines[0].startswith("|"):
             rows = [[c.strip() for c in l.strip("|").split("|")] for l in lines if not set(l) <= set("|-: ")]
             headrow = "".join(f'<th scope="col">{inline(c)}</th>' for c in rows[0])
@@ -255,18 +275,16 @@ def load_posts():
 POSTS = load_posts()
 
 
-def shots(a):
+def shots(a, prefix="s"):
     d = ROOT / "img" / a["slug"]
-    return sorted(p.name for p in d.glob("s*.webp"))
+    return sorted((p.name for p in d.glob(f"{prefix}[0-9]*.webp")), key=lambda n: int(n[len(prefix):-5]))
 
 
 LAZY = ' loading="lazy"'
 
 
 def size(a, s):
-    from PIL import Image
-    with Image.open(f"img/{a['slug']}/{s}") as im:
-        return im.size
+    return dims(f"img/{a['slug']}/{s}")
 
 
 def head(title, desc, path, og_image, extra=""):
@@ -430,12 +448,17 @@ def post_item(p):
 
 
 def news_index():
-    items = "".join(post_item(p) for p in POSTS)
+    comp = [p for p in POSTS if "comparison" in p["tags"]]
+    rel = [p for p in POSTS if p not in comp]
+    items = (f'<p class="jump"><a href="#releases">News ({len(rel)})</a> <a href="#comparisons">Comparisons ({len(comp)})</a></p>'
+             f'<h2 id="releases">News</h2><ul class="news-list">{"".join(post_item(p) for p in rel)}</ul>'
+             f'<h2 id="comparisons">Comparisons</h2><p>Our apps next to other apps, using only what each Google Play listing says.</p>'
+             f'<ul class="news-list">{"".join(post_item(p) for p in comp)}</ul>')
     return (head("News and updates | GO Apps", "Release notes and fair comparisons for GO Apps' Android apps.", "/news/", "/img/og-home.png")
             + f"""<article class="wrap prose">
 <h1>News and updates</h1>
 <p class="lede">Release notes for our apps, and comparisons with other apps built only from public store listings. <a href="/feed.xml">Follow with RSS</a>.</p>
-<ul class="news-list">{items}</ul>
+{items}
 </article>
 """ + foot())
 
@@ -480,6 +503,19 @@ def feed():
 """
 
 
+def ios_row(a):
+    ios = shots(a, "ios")
+    if not ios:
+        return ""
+    imgs = "".join(
+        f'<li><img src="/img/{a["slug"]}/{s}" alt="{escape(a["name"])} on iPhone, screenshot {i} of {len(ios)}" width="{size(a, s)[0]}" height="{size(a, s)[1]}" loading="lazy"></li>'
+        for i, s in enumerate(ios, 1))
+    return f"""<section class="shots ios" aria-labelledby="ios-h">
+  <div class="wrap"><h2 id="ios-h">On iPhone</h2><p class="meta">From the <a href="{IOS[a['slug']]}">App Store listing</a></p></div>
+  <ul class="wrap shot-row" tabindex="0">{imgs}</ul>
+</section>"""
+
+
 def app_page(a):
     imgs = "".join(
         f'<li><img src="/img/{a["slug"]}/{s}" alt="{escape(a["name"])} screenshot {i} of {len(shots(a))}" width="{size(a, s)[0]}" height="{size(a, s)[1]}"{LAZY if i > 3 else ""}></li>'
@@ -509,11 +545,13 @@ def app_page(a):
 <section class="shots" aria-label="Screenshots">
   <ul class="wrap shot-row" tabindex="0">{imgs}</ul>
 </section>
+{ios_row(a)}
 <div class="wrap app-body">
   <section class="about">
     <h2>What it does</h2>
     <p>{escape(a['about'])}</p>
     <ul class="ticks">{feats}</ul>
+    <img class="feature" src="/img/{a['slug']}/og.jpg" width="{dims(f"img/{a['slug']}/og.jpg")[0]}" height="{dims(f"img/{a['slug']}/og.jpg")[1]}" alt="" loading="lazy">
     {whatsnew(a)}
     {app_news(a)}
   </section>

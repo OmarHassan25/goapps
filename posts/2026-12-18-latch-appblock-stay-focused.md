@@ -7,6 +7,11 @@ summary: Three Android app blockers side by side: price, ads, strict mode, websi
 ---
 Latch, AppBlock and Stay Focused all block distracting apps on Android. This post compares them using only what each app's own Google Play listing says. If a listing doesn't mention a feature, the table says "Not in listing". That doesn't mean the app lacks it.
 
+![Latch block screen](/img/latch/s1.webp) Latch, from [our Google Play listing](https://play.google.com/store/apps/details?id=com.goapps.latch)
+![Latch rules and modes](/img/latch/s4.webp) Latch rules and modes
+![AppBlock strict mode](/img/rivals/appblock-3.webp) AppBlock by MobileSoft, from its [Google Play listing](https://play.google.com/store/apps/details?id=cz.mobilesoft.appblock)
+![Stay Focused blocklist](/img/rivals/stayfocused-2.webp) Stay Focused by InnoXApps, from its [Google Play listing](https://play.google.com/store/apps/details?id=com.stayfocused)
+
 ## Side by side
 
 | | Latch (GO Apps) | AppBlock (MobileSoft) | Stay Focused (InnoXApps) |
@@ -39,4 +44,4 @@ Checked on 23 December 2026, on the US Google Play store:
 - [AppBlock by MobileSoft](https://play.google.com/store/apps/details?id=cz.mobilesoft.appblock)
 - [Stay Focused by InnoXApps](https://play.google.com/store/apps/details?id=com.stayfocused)
 
-Store listings change. If you spot something out of date, [tell us](/contact/) and we'll fix it.
+Screenshots are from each app's Google Play listing and belong to their developers. Store listings change. If you spot something out of date, [tell us](/contact/) and we'll fix it.

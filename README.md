@@ -39,3 +39,16 @@ summary: One sentence for the list page and the RSS feed.
 ## Font and images
 
 `fonts/bricolage-latin.woff2` is Bricolage Grotesque (SIL Open Font License, see `fonts/OFL.txt`), used for headings. `img/<app>/thumb.webp` is a small copy of each first screenshot, made from `s1.webp`, for the home page strip and the app page header.
+
+## Images in posts
+
+A paragraph made only of image lines becomes a row of screenshots:
+
+```
+![Alt text](/img/latch/s1.webp) Caption, with [links](https://example.com) allowed
+![Alt text](/img/rivals/appblock-3.webp) AppBlock by MobileSoft, from its [Google Play listing](...)
+```
+
+Other apps' screenshots live in `img/rivals/` and are always credited to their developer and linked to their listing. Leave out store images that carry the other app's marketing claims (download counts, ratings, review quotes).
+
+App pages also show `img/<app>/ios*.webp` as an "On iPhone" row (App Store screenshots) and `og.jpg`, the Play feature graphic.

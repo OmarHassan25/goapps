@@ -9,6 +9,13 @@ Three redial apps on Google Play come up first when you search for "auto redial"
 
 Two of the apps have similar names. Auto Redial Pro is ours, made by GO Apps. Auto Redial Pro - Ad Free is a different app, made by Water Labs.
 
+![Auto Redial Pro home screen](/img/auto-redial/s1.webp) Auto Redial Pro, from [our Google Play listing](https://play.google.com/store/apps/details?id=com.goapps.autoredial)
+![Auto Redial Pro redialing](/img/auto-redial/s2.webp) Auto Redial Pro while it redials
+![Auto Redial by lithiumS](/img/rivals/autoredial-lithiums-1.webp) Auto Redial by lithiumS, from its [Google Play listing](https://play.google.com/store/apps/details?id=ru.lithiums.autodialer)
+![Auto Redial by lithiumS settings](/img/rivals/autoredial-lithiums-2.webp) Auto Redial by lithiumS settings
+![Auto Redial Pro - Ad Free by Water Labs](/img/rivals/autoredial-waterlabs-1.webp) Auto Redial Pro - Ad Free by Water Labs, from its [Google Play listing](https://play.google.com/store/apps/details?id=comq.android.PayautoRedial)
+![Auto Redial Pro - Ad Free calling](/img/rivals/autoredial-waterlabs-3.webp) Auto Redial Pro - Ad Free
+
 ## Side by side
 
 | | Auto Redial Pro (GO Apps) | Auto Redial (lithiumS) | Auto Redial Pro - Ad Free (Water Labs) |
@@ -43,4 +50,4 @@ First checked on 18 December 2026 and checked again on 23 December 2026, after A
 - [Auto Redial by lithiumS](https://play.google.com/store/apps/details?id=ru.lithiums.autodialer)
 - [Auto Redial Pro - Ad Free by Water Labs](https://play.google.com/store/apps/details?id=comq.android.PayautoRedial)
 
-Store listings change. If you spot something out of date, [tell us](/contact/) and we'll fix it.
+Screenshots are from each app's Google Play listing and belong to their developers. Store listings change. If you spot something out of date, [tell us](/contact/) and we'll fix it.
