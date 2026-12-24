@@ -664,11 +664,17 @@ def privacy():
 """ + foot())
 
 
+# Apps whose store page is not public yet: only the policy is served, because the app and Google Play link to it.
+# Move the app to APPS when its store page opens.
+POLICY_ONLY = [dict(slug="scanuro", name="Scanuro")]
+
+
 def policy(a):
     body = (ROOT / "policies" / f"{a['slug']}.html").read_text()
+    crumb = "" if a in POLICY_ONLY else f'''<p class="crumb"><a href="/apps/{a['slug']}/"><img src="/img/{a['slug']}/icon.webp" width="28" height="28" alt="">{escape(a['name'])}</a></p>'''
     return (head(f"{a['name']} privacy policy | GO Apps", f"What {a['name']} collects, what stays on your phone, which permissions it uses and how to contact us.", f"/privacy/{a['slug']}/", "/img/og-home.png")
             + f"""<article class="wrap prose policy">
-<p class="crumb"><a href="/apps/{a['slug']}/"><img src="/img/{a['slug']}/icon.webp" width="28" height="28" alt="">{escape(a['name'])}</a></p>
+{crumb}
 <h1>{escape(a['name'])} privacy policy</h1>
 {body}</article>
 """ + foot())
@@ -731,7 +737,7 @@ if __name__ == "__main__":
     for a in APPS:
         write(f"apps/{a['slug']}/index.html", app_page(a))
     write("privacy/index.html", privacy())
-    for a in APPS:
+    for a in APPS + POLICY_ONLY:
         write(f"privacy/{a['slug']}/index.html", policy(a))
     write("contact/index.html", contact())
     write("404.html", notfound())
