@@ -55,6 +55,8 @@ Other apps' screenshots live in `img/rivals/` and are always credited to their d
 
 App pages also show `img/<app>/ios*.webp` as an "On iPhone" row (App Store screenshots) and `og.jpg`, the Play feature graphic.
 
+Each app has a background colour in `FIELD` (`build.py`), used for its tile and its page. A new app needs one. The build picks dark or white text for it and stops if neither is readable. `FEATURED` lists the five apps in the fan on the home page.
+
 ## Install tracking
 
 `track()` in `build.py` adds a `referrer` tag to every link to our own Google Play listings. The campaign is the page the link is on (`home`, `apps-latch`, `news-…`). Links to other developers' apps and App Store links are not tagged. The site itself sets no cookies and runs no analytics.

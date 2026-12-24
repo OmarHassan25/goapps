@@ -170,6 +170,32 @@ APPS = [
 ]
 BY_SLUG = {a["slug"]: a for a in APPS}
 
+# The background colour behind each app on the home page and its own page, taken from its icon or main screen.
+FIELD = {
+    "app-lock": "#cfc8ff", "app-lock-pro": "#ffc247", "latch": "#5a35e0", "hush": "#0d1a24",
+    "auto-redial": "#1f5fe0", "directchat": "#1b7f60", "wavelauncher": "#a9e4cf", "toolbox-pro": "#ff9d5c",
+    "apk-extractor": "#b9d8ff", "prayer-times": "#10314a",
+    "stardoku": "#2b1163", "catsdoku": "#ffb3cf", "paper-trick": "#c5301f",
+}
+INK = "#17130f"
+
+
+def contrast(a, b):
+    def lum(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4 for x in c]
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + .05) / (lo + .05)
+
+
+def field(slug):
+    """CSS variables for a colour field: the colour, and the text colour that is easier to read on it."""
+    f = FIELD[slug]
+    on = max((INK, "#ffffff"), key=lambda c: contrast(f, c))
+    assert contrast(f, on) >= 4.5, f"{slug}: text is hard to read on {f}"
+    return f"--field:{f};--on:{on}"
+
 # App Store pages, checked 24 December 2026. Apps not listed here are Android only.
 IOS = {
     "latch": "https://apps.apple.com/app/id6825939547",
@@ -279,7 +305,7 @@ def size(a, s):
     return dims(f"img/{a['slug']}/{s}")
 
 
-def head(title, desc, path, og_image, extra=""):
+def head(title, desc, path, og_image, extra="", style=""):
     url = SITE + path
     return f"""<!doctype html>
 <html lang="en">
@@ -296,8 +322,7 @@ def head(title, desc, path, og_image, extra=""):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111419" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{style[8:15] or '#ffcb2e'}">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -305,7 +330,7 @@ def head(title, desc, path, og_image, extra=""):
 <link rel="alternate" type="application/rss+xml" title="GO Apps news" href="/feed.xml">
 <script src="/js/store.js" defer></script>
 {extra}</head>
-<body>
+<body{f' class="app-page" style="{style}"' if style else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
@@ -323,9 +348,11 @@ def head(title, desc, path, og_image, extra=""):
 
 
 def foot():
+    icons = "".join(f'<li><a href="/apps/{a["slug"]}/"><img src="/img/{a["slug"]}/icon.webp" width="56" height="56" alt="{escape(a["name"])}" loading="lazy"></a></li>' for a in APPS)
     return f"""</main>
 <footer class="foot">
   <div class="wrap foot-in">
+    <ul class="foot-icons" aria-label="All our apps">{icons}</ul>
     <p><strong>GO Apps</strong> publishes apps on <a href="{DEV_PAGE}">Google Play</a> and the App Store.</p>
     <nav aria-label="Footer">
       <a href="/#apps">Apps</a>
@@ -370,32 +397,33 @@ def get_app(a):
 
 
 def row(a):
+    """One app as a colour poster, with its real screen."""
     name = escape(a["name"])
-    return f"""<li class="row" style="--accent:{a['accent']}">
-  <img class="icon" src="/img/{a['slug']}/icon.webp" width="56" height="56" alt="" loading="lazy">
-  <div class="row-text">
+    w, h = size(a, "thumb.webp")
+    return f"""<li class="tile" style="{field(a['slug'])}">
+  <div class="tile-text">
+    <img class="icon" src="/img/{a['slug']}/icon.webp" width="64" height="64" alt="" loading="lazy">
     <h3><a class="stretch" {store_attrs(a)}>{name}<span class="sr">, open {"on the App Store" if a['slug'] in IOS_ONLY else "in your app store"}</span></a></h3>
     <p>{escape(a['tagline'])}</p>
+    <p class="tile-more"><a href="/apps/{a['slug']}/">About<span class="sr"> {name}</span></a> <span>{platforms(a)}</span></p>
   </div>
-  <p class="row-os">{platforms(a)}</p>
-  <a class="row-more" href="/apps/{a['slug']}/">About<span class="sr"> {name}</span></a>
+  <img class="tile-shot" src="/img/{a['slug']}/thumb.webp" width="{w}" height="{h}" alt="" loading="lazy">
 </li>"""
 
 
-FEATURED = ["auto-redial", "latch", "wavelauncher", "hush", "stardoku", "app-lock", "paper-trick", "catsdoku"]
+FEATURED = ["wavelauncher", "auto-redial", "catsdoku", "latch", "paper-trick"]  # the fan of phones, left to right
 
 
 def home():
     screens = "".join(
-        f"""<li style="--accent:{BY_SLUG[s]['accent']}"><a href="/apps/{s}/"><img src="/img/{s}/thumb.webp" alt="" width="315" height="560"{' loading="lazy"' if i > 3 else ''}>
-<span class="cap"><img src="/img/{s}/icon.webp" width="28" height="28" alt="">{escape(BY_SLUG[s]['name'])}</span></a></li>"""
-        for i, s in enumerate(FEATURED))
+        f"""<li><a href="/apps/{s}/"><img src="/img/{s}/thumb.webp" alt="{escape(BY_SLUG[s]['name'])}" width="{size(BY_SLUG[s], 'thumb.webp')[0]}" height="{size(BY_SLUG[s], 'thumb.webp')[1]}"></a></li>"""
+        for s in FEATURED)
     sections = ""
     for key, title, blurb in GROUPS:
         apps = [a for a in APPS if a["group"] == key]
-        sections += f"""<section class="idx-group" id="g-{key}" aria-labelledby="h-{key}">
-  <div class="idx-head"><h2 id="h-{key}">{title}</h2><p>{blurb}</p></div>
-  <ul class="rows">
+        sections += f"""<section class="group" id="g-{key}" aria-labelledby="h-{key}">
+  <div class="group-head"><h2 id="h-{key}">{title}</h2><p>{blurb}</p></div>
+  <ul class="tiles tiles-{key}">
 {chr(10).join(row(a) for a in apps)}
   </ul>
 </section>
@@ -414,12 +442,12 @@ def home():
       <p class="hero-links"><a class="btn" href="#apps">See all {len(APPS)} apps</a> <a class="link" href="{DEV_PAGE}">GO Apps on Google Play</a></p>
     </div>
   </div>
-  <ul class="screens" aria-label="Screens from our apps">{screens}</ul>
+  <ul class="fan" aria-label="Some of our apps">{screens}</ul>
 </section>
 <div class="wrap index" id="apps">
 {sections}</div>
-<section class="wrap idx-group" aria-labelledby="h-news">
-  <div class="idx-head"><h2 id="h-news">News and updates</h2><p><a href="/news/">All posts</a> or <a href="/feed.xml">RSS</a></p></div>
+<section class="wrap group" aria-labelledby="h-news">
+  <div class="group-head"><h2 id="h-news">News and updates</h2><p><a href="/news/">All posts</a> or <a href="/feed.xml">RSS</a></p></div>
   <ul class="news-list">{"".join(post_item(p) for p in POSTS[:3])}</ul>
 </section>
 """ + foot())
@@ -442,8 +470,8 @@ def app_news(a):
 
 
 def post_item(p):
-    return f"""<li><p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time><span>{escape(BY_SLUG[p['app']]['name'])}</span><span class="tag">{escape(', '.join(p['tags']))}</span></p>
-<h3><a href="/news/{p['slug']}/">{inline(p['title'])}</a></h3><p>{escape(p['summary'])}</p></li>"""
+    return f"""<li><img class="news-icon" src="/img/{p['app']}/icon.webp" width="64" height="64" alt="" loading="lazy"><div><p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time><span>{escape(BY_SLUG[p['app']]['name'])}</span><span class="tag">{escape(', '.join(p['tags']))}</span></p>
+<h3><a href="/news/{p['slug']}/">{inline(p['title'])}</a></h3><p>{escape(p['summary'])}</p></div></li>"""
 
 
 def news_index():
@@ -523,7 +551,7 @@ def howto(a):
     steps, tips = HOWTO[a["slug"]]
     return (f'<h2 id="how-to">How to {"play" if a["group"] == "games" else "use"} {escape(a["name"])}</h2>\n'
             + ('<p class="meta">These steps are for Android. The iPhone app is a little different.</p>\n' if a["slug"] in IOS and a["slug"] not in IOS_ONLY and a["group"] != "games" else "")
-            + f'<ol class="steps">{"".join(f"<li>{label(s)}</li>" for s in steps)}</ol>\n'
+            + f'<ol class="steps">{"".join(f"<li><span>{label(s)}</span></li>" for s in steps)}</ol>\n'
             f'<h3>Good to know</h3>\n<ul>{"".join(f"<li>{label(t)}</li>" for t in tips)}</ul>')
 
 
@@ -552,8 +580,8 @@ def app_page(a):
              "thumbnailUrl": SITE + f"/img/{a['slug']}/promo.jpg", "contentUrl": SITE + f"/img/{a['slug']}/promo.mp4", "uploadDate": "2026-12-24T00:00:00+00:00"}
     title = f"{a['full']} for {platforms(a)} | GO Apps"
     return (head(title, a["tagline"], f"/apps/{a['slug']}/", f"/img/{a['slug']}/og.jpg",
-                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + ("" if only else f'<script type="application/ld+json">{json.dumps(video)}</script>\n'))
-            + f"""<section class="app-hero" style="--accent:{a['accent']}">
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + ("" if only else f'<script type="application/ld+json">{json.dumps(video)}</script>\n'), field(a["slug"]))
+            + f"""<section class="app-hero">
   <div class="wrap app-hero-in">
     <div class="app-hero-text">
       <img class="app-icon" src="/img/{a['slug']}/icon.webp" width="112" height="112" alt="">
@@ -592,7 +620,7 @@ def app_page(a):
 </div>
 <section class="wrap more" aria-labelledby="more">
   <h2 id="more">Related apps</h2>
-  <ul class="rows">
+  <ul class="tiles tiles-more">
 {chr(10).join(row(b) for b in more)}
   </ul>
 </section>
