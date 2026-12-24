@@ -12,7 +12,7 @@ import re
 
 BASE = ""  # path the site is served under; "" on its own domain
 SITE = "https://getgoapps.com" + BASE
-EMAIL = None  # contact address to show; None points people to the Play listings instead
+EMAIL = "support@getgoapps.com"  # contact address to show; None points people to the Play listings instead
 YEAR = 2026
 ROOT = Path(__file__).parent
 PLAY = "https://play.google.com/store/apps/details?id="
@@ -644,12 +644,13 @@ def contact():
 <p>Write to us about bugs, ideas, purchases or privacy. We read every message.</p>
 <h2>To get an answer faster</h2>
 <ul>
-  <li>Name the app and the version. You find the version on the app's Google Play page or in its settings.</li>
-  <li>Say which phone you use and which Android version it runs.</li>
-  <li>For a purchase, include the Google Play order number, which starts with GPA.</li>
+  <li>Name the app and the version. You can find the version on the app's store page or in its settings.</li>
+  <li>Say which phone you use and which version of Android or iOS it runs.</li>
+  <li>For a purchase on Google Play, include the order number, which starts with GPA.</li>
 </ul>
 <h2>Refunds</h2>
-<p>Google Play handles payments and refunds. In the first 48 hours after a purchase you can ask Google for a refund from your <a href="https://play.google.com/store/account/orderhistory">Google Play order history</a>. After that, email us with the order number.</p>
+<p>For Android apps, Google Play handles payments and refunds. In the first 48 hours after a purchase you can ask Google for a refund from your <a href="https://play.google.com/store/account/orderhistory">Google Play order history</a>. After that, email us with the order number.</p>
+<p>For iPhone and iPad apps, Apple handles refunds. Ask for one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
 <h2>Our apps</h2>
 <ul class="cols">{opts}</ul>
 </article>
