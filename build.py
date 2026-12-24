@@ -2,6 +2,7 @@
 """Writes the static pages from the app list below. The output is committed,
 so hosting needs no build step. Run `python3 build.py` after editing the data."""
 from html import escape
+from howto import HOWTO
 from pathlib import Path
 from datetime import date
 from email.utils import format_datetime
@@ -93,7 +94,7 @@ APPS = [
          about="Type a number and DirectChat opens a chat with it. Numbers you only needed once stay out of your contact list.",
          features=["Start a chat from a typed number",
                    "Favorites for numbers you message often",
-                   "Write a message now and schedule it for later",
+                   "Write a message now and get a reminder when it's time to send it",
                    "A list of numbers you messaged recently",
                    "A small app that asks for few permissions"],
          price="Free with ads.",
@@ -516,6 +517,25 @@ def ios_row(a):
 </section>"""
 
 
+def label(t):
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escape(t, quote=False))
+
+
+def howto(a):
+    steps, tips = HOWTO[a["slug"]]
+    return (f'<h2 id="how-to">How to {"play" if a["group"] == "games" else "use"} {escape(a["name"])}</h2>\n'
+            + ('<p class="meta">These steps are for Android. The iPhone app is a little different.</p>\n' if a["slug"] in IOS and a["group"] != "games" else "")
+            + f'<ol class="steps">{"".join(f"<li>{label(s)}</li>" for s in steps)}</ol>\n'
+            f'<h3>Good to know</h3>\n<ul>{"".join(f"<li>{label(t)}</li>" for t in tips)}</ul>')
+
+
+def promo(a):
+    """The short video made by videos.py."""
+    v = f"/img/{a['slug']}/promo"
+    return (f'<figure class="promo"><video controls playsinline muted preload="none" width="1280" height="720" poster="{v}.jpg" src="{v}.mp4" '
+            f'aria-label="{escape(a["name"])} video"></video><figcaption>{escape(a["name"])} in under 20 seconds. No sound.</figcaption></figure>')
+
+
 def app_page(a):
     imgs = "".join(
         f'<li><img src="/img/{a["slug"]}/{s}" alt="{escape(a["name"])} screenshot {i} of {len(shots(a))}" width="{size(a, s)[0]}" height="{size(a, s)[1]}"{LAZY if i > 3 else ""}></li>'
@@ -527,9 +547,11 @@ def app_page(a):
           "operatingSystem": "Android, iOS" if a["slug"] in IOS else "Android", "applicationCategory": "GameApplication" if a["group"] == "games" else "UtilitiesApplication",
           "description": a["tagline"], "url": SITE + f"/apps/{a['slug']}/", "installUrl": PLAY + a["pkg"],
           "image": SITE + f"/img/{a['slug']}/icon.webp", "publisher": {"@type": "Organization", "name": "GO Apps"}}
+    video = {"@context": "https://schema.org", "@type": "VideoObject", "name": f"{a['name']} promo video", "description": a["tagline"],
+             "thumbnailUrl": SITE + f"/img/{a['slug']}/promo.jpg", "contentUrl": SITE + f"/img/{a['slug']}/promo.mp4", "uploadDate": "2026-12-24T00:00:00+00:00"}
     title = f"{a['full']} for {platforms(a)} | GO Apps"
     return (head(title, a["tagline"], f"/apps/{a['slug']}/", f"/img/{a['slug']}/og.jpg",
-                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<script type="application/ld+json">{json.dumps(video)}</script>\n')
             + f"""<section class="app-hero" style="--accent:{a['accent']}">
   <div class="wrap app-hero-in">
     <div class="app-hero-text">
@@ -548,10 +570,12 @@ def app_page(a):
 {ios_row(a)}
 <div class="wrap app-body">
   <section class="about">
+    {promo(a)}
     <h2>What it does</h2>
     <p>{escape(a['about'])}</p>
     <ul class="ticks">{feats}</ul>
     <img class="feature" src="/img/{a['slug']}/og.jpg" width="{dims(f"img/{a['slug']}/og.jpg")[0]}" height="{dims(f"img/{a['slug']}/og.jpg")[1]}" alt="" loading="lazy">
+    {howto(a)}
     {whatsnew(a)}
     {app_news(a)}
   </section>
@@ -655,7 +679,7 @@ def track(rel, text):
 
 def write(rel, text):
     text = track(rel, text)
-    text = text.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
+    text = text.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/').replace('poster="/', f'poster="{BASE}/')
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text)
@@ -673,7 +697,7 @@ if __name__ == "__main__":
     for p in POSTS:
         write(f"news/{p['slug']}/index.html", post_page(p))
     (ROOT / "feed.xml").write_text(feed())
-    assert set(UPDATES) == set(BY_SLUG) and set(IOS) <= set(BY_SLUG)
+    assert set(UPDATES) == set(HOWTO) == set(BY_SLUG) and set(IOS) <= set(BY_SLUG)
     urls = ["/", "/news/", "/privacy/", "/contact/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/news/{p['slug']}/" for p in POSTS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")

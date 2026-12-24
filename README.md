@@ -56,3 +56,12 @@ App pages also show `img/<app>/ios*.webp` as an "On iPhone" row (App Store scree
 ## Install tracking
 
 `track()` in `build.py` adds a `referrer` tag to every link to our own Google Play listings. The campaign is the page the link is on (`home`, `apps-latch`, `news-…`). Links to other developers' apps and App Store links are not tagged. The site itself sets no cookies and runs no analytics.
+
+## Promo videos and tutorials
+
+- `videos.py` makes `img/<slug>/promo.mp4` and `promo.jpg` from the store screenshots. Captions and crops are at the top of the file. Run it again when an app's screenshots change. The videos have no sound.
+- `howto.py` has the "How to use it" steps for each app. Labels in bold must match the app, so check them against its strings when the app changes.
+
+## app-ads.txt
+
+`app-ads.txt` combines the files the apps used before (`admob-app-id-8092602631.web.app` and `p1fd8eeb3.app-ads-txt.com`). AdMob reads it from the website set in each app's Play listing. Add new ad partners here.

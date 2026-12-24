@@ -153,6 +153,16 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
 .shots.ios h2 { margin: 0 0 2px; }
 .shots.ios .meta { margin-bottom: 16px; }
 .shots.ios .shot-row li:first-child { display: block; }
+.promo { margin: 0 0 40px; max-width: 720px; }
+.promo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--band); }
+.promo figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+#how-to { margin-top: 48px; scroll-margin-top: 24px; }
+.steps, .steps ~ ul { max-width: 38em; padding-left: 1.4em; }
+.steps { font-size: 1.05rem; }
+.steps li { padding-left: 6px; margin-bottom: 12px; }
+.steps li::marker { font-weight: 700; }
+.steps + h3 { margin: 28px 0 8px; }
+.steps ~ ul:not([class]) li { margin-bottom: 8px; }
 .feature { width: 100%; max-width: 720px; border-radius: 16px; margin-top: 40px; border: 1px solid var(--line); }
 .prose .gallery, .gallery { list-style: none; padding: 4px 0 12px; margin: 8px 0 28px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; }
 .gallery li { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
