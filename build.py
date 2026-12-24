@@ -405,12 +405,12 @@ def home():
 """
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "GO Apps", "url": SITE + "/",
           "sameAs": [DEV_PAGE]}
-    desc = f"GO Apps publishes {len(APPS)} Android apps on Google Play: app lockers, focus and notification tools, a redialer, a launcher, utilities and logic puzzles."
-    return (head("GO Apps: Android apps for privacy, focus, everyday tasks and puzzles", desc, "/", "/img/og-home.png",
+    desc = f"GO Apps makes {len(APPS)} apps for Android, {len(IOS)} of them also for iPhone and iPad: app lockers, focus and notification tools, a redialer, a launcher, utilities and logic puzzles."
+    return (head("GO Apps: everyday apps and puzzles for Android and iPhone", desc, "/", "/img/og-home.png",
                  f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
             + f"""<section class="hero">
   <div class="wrap hero-in">
-    <h1>Android apps that lock, block, redial and solve.</h1>
+    <h1>Everyday apps and puzzles for Android and iPhone.</h1>
     <div class="hero-side">
       <p class="lede">GO Apps publishes {len(APPS)} apps on Google Play, {len(IOS)} of them also on the App Store. Most work offline, need no account and keep what you do on your phone.</p>
       <p class="hero-links"><a class="btn" href="#apps">See all {len(APPS)} apps</a> <a class="link" href="{DEV_PAGE}">GO Apps on Google Play</a></p>
@@ -455,7 +455,7 @@ def news_index():
              f'<h2 id="releases">News</h2><ul class="news-list">{"".join(post_item(p) for p in rel)}</ul>'
              f'<h2 id="comparisons">Comparisons</h2><p>Our apps next to other apps, using only what each Google Play listing says.</p>'
              f'<ul class="news-list">{"".join(post_item(p) for p in comp)}</ul>')
-    return (head("News and updates | GO Apps", "Release notes and fair comparisons for GO Apps' Android apps.", "/news/", "/img/og-home.png")
+    return (head("News and updates | GO Apps", "Release notes and fair comparisons for GO Apps' Android and iPhone apps.", "/news/", "/img/og-home.png")
             + f"""<article class="wrap prose">
 <h1>News and updates</h1>
 <p class="lede">Release notes for our apps, and comparisons with other apps built only from public store listings. <a href="/feed.xml">Follow with RSS</a>.</p>
@@ -497,7 +497,7 @@ def feed():
 <channel>
   <title>GO Apps news</title>
   <link>{SITE}/news/</link>
-  <description>Release notes and comparisons for GO Apps' Android apps.</description>
+  <description>Release notes and comparisons for GO Apps' Android and iPhone apps.</description>
   <language>en</language>
 {items}</channel>
 </rss>
@@ -637,7 +637,7 @@ def privacy():
 
 def contact():
     opts = "".join(f'<li><a href="/apps/{a["slug"]}/">{escape(a["name"])}</a></li>' for a in APPS)
-    return (head("Contact | GO Apps", "Email GO Apps about any of our Android apps: support, bugs, refunds, press or privacy questions.", "/contact/", "/img/og-home.png")
+    return (head("Contact | GO Apps", "Email GO Apps about any of our apps: support, bugs, refunds, press or privacy questions.", "/contact/", "/img/og-home.png")
             + f"""<article class="wrap prose">
 <h1>Contact</h1>
 <p class="{'big' if EMAIL else 'lede'}">{contact_line()}</p>
