@@ -9,8 +9,8 @@ from datetime import datetime, timezone
 import json
 import re
 
-BASE = "/goapps"  # path the site is served under; "" once it moves to its own domain
-SITE = "https://omarhassan25.github.io" + BASE
+BASE = ""  # path the site is served under; "" on its own domain
+SITE = "https://getgoapps.com" + BASE
 EMAIL = None  # contact address to show; None points people to the Play listings instead
 YEAR = 2026
 ROOT = Path(__file__).parent

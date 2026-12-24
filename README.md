@@ -4,9 +4,9 @@ Static site for the GO Apps developer account on Google Play. Plain HTML and CSS
 
 ## Before going live
 
-Live at https://omarhassan25.github.io/goapps/ (GitHub Pages, from the `main` branch).
+Live at https://getgoapps.com/ (GitHub Pages, from the `main` branch). DNS is at Cloudflare; `CNAME` holds the domain.
 
-When it moves to its own domain, set `BASE = ""` and `SITE` to the new address in `build.py`, and add a `CNAME` file. Set `EMAIL` to show a contact address; while it is `None`, the contact page points people to the developer email on the Play listings.
+`app-ads.txt` must stay at the site root: AdMob reads it from the developer website set in Play Console. Set `EMAIL` to show a contact address; while it is `None`, the contact page points people to the developer email on the Play listings.
 
 Then run `python3 build.py` and commit the regenerated pages.
 
