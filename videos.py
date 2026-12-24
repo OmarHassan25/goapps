@@ -10,7 +10,7 @@ import subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
-from build import BY_SLUG, ROOT
+from build import BY_SLUG, IOS_ONLY, ROOT
 
 W, H, FPS = 1280, 720, 30
 INTRO, SCENE, OUTRO, MOVE = 2.4, 3.1, 2.8, 0.55  # seconds
@@ -23,7 +23,6 @@ SCENES = {
     "latch": [("s4", "Block apps on a schedule or a daily limit"), ("s1", "Blocked apps stay blocked until the rule ends"), ("s2", "See the time you saved each day"), ("s5", "Strict mode makes you wait before you can stop it")],
     "hush": [("s1", "See which apps interrupt you most"), ("s3", "Get the rest together, at times you choose"), ("s4", "Set quiet hours for sleep and work"), ("s5", "Write a rule the way you would say it")],
     "auto-redial": [("s4", "Type a number and start redialing"), ("s2", "It calls again after each busy or missed call"), ("s3", "It stops when someone picks up"), ("s8", "See how every call ended")],
-    "directchat": [("s1", "Message a number without saving it"), ("s2", "Enter the number and open the chat"), ("s3", "More tools for messages, all in one place")],
     "wavelauncher": [("s1", "Slide along the letters to reach any app"), ("s2", "Keep your favourites where your thumb rests"), ("s4", "Search apps, contacts and quick sums"), ("s3", "Show favourites as a list or a grid")],
     "toolbox-pro": [("s1", "More than 110 tools in one app"), ("s2", "Test your phone's hardware"), ("s4", "Split a bill and work out the tip"), ("s5", "Use it in light or dark mode")],
     "apk-extractor": [("s1", "Find any app installed on your phone"), ("s2", "Select several and save them together"), ("s4", "See the version, size and permissions"), ("s5", "Use it in light or dark mode")],
@@ -36,7 +35,7 @@ SCENES = {
 # A top that differs for one screenshot is in TOPS.
 BOX = {
     "app-lock": (.142, .275, .858, 1), "app-lock-pro": (.142, .29, .858, 1), "latch": (.14, .185, .855, .96), "hush": (.175, .22, .825, 1),
-    "auto-redial": (.155, .2, .845, 1), "directchat": (.132, .355, .868, 1), "wavelauncher": (.228, .265, .772, .925), "toolbox-pro": (.14, .25, .86, 1),
+    "auto-redial": (.155, .2, .845, 1), "wavelauncher": (.228, .265, .772, .925), "toolbox-pro": (.14, .25, .86, 1),
     "apk-extractor": (.155, .23, .845, 1), "prayer-times": (0, 0, 1, 1), "stardoku": (.19, .215, .835, .955), "catsdoku": (0, 0, 1, 1), "paper-trick": (.16, .235, .86, .935),
 }
 TOPS = {("latch", "s1"): .14, ("toolbox-pro", "s1"): .2, ("toolbox-pro", "s5"): .2}
@@ -159,7 +158,7 @@ def make(slug, font_file):
 
 if __name__ == "__main__":
     from fontTools.ttLib import TTFont
-    assert set(SCENES) == set(BY_SLUG)
+    assert set(SCENES) == set(BY_SLUG) - IOS_ONLY
     with tempfile.TemporaryDirectory() as tmp:
         f = TTFont(ROOT / "fonts/bricolage-latin.woff2")
         f.flavor = None

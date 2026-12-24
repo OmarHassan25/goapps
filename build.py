@@ -87,12 +87,12 @@ APPS = [
          group="tools", accent="#7b2ff0",
          tagline="Message a phone number without saving it to your contacts first.",
          about="Type a number and DirectChat opens a chat with it. Numbers you only needed once stay out of your contact list.",
-         features=["Start a chat from a typed number",
+         features=["Start a WhatsApp chat from a typed number",
                    "Favorites for numbers you message often",
-                   "Write a message now and get a reminder when it's time to send it",
                    "A list of numbers you messaged recently",
-                   "A small app that asks for few permissions"],
-         price="Free with ads."),
+                   "Turn a phone number or any text into a QR code",
+                   "Your numbers and favorites are stored on your iPhone"],
+         price="Free, with no ads."),
     dict(slug="wavelauncher", name="WaveLauncher", full="WaveLauncher One-Hand Launcher", pkg="com.goapps.wavelauncher",
          group="tools", accent="#2fb88f",
          tagline="A minimal home screen that puts every app within reach of one thumb.",
@@ -170,7 +170,7 @@ APPS = [
 ]
 BY_SLUG = {a["slug"]: a for a in APPS}
 
-# App Store pages, checked 18 December 2026. Apps not listed here are Android only.
+# App Store pages, checked 24 December 2026. Apps not listed here are Android only.
 IOS = {
     "latch": "https://apps.apple.com/app/id6825939547",
     "directchat": "https://apps.apple.com/app/id6759843154",
@@ -178,6 +178,8 @@ IOS = {
     "stardoku": "https://apps.apple.com/app/id6838046446",
     "catsdoku": "https://apps.apple.com/app/id6841112950",
 }
+# Not on Google Play. Their ios*.webp images are the main screenshots, and they have no promo video.
+IOS_ONLY = {"directchat"}
 
 # "Updated on" and "What's new" from each Google Play listing, checked 23 December 2026.
 UPDATES = {
@@ -192,7 +194,7 @@ UPDATES = {
     "auto-redial": ("2026-12-18", "New look: three home screens, a keypad and history\nTells a real answer from a busy line or no answer\n0-second wait, a ring limit and a time limit for the session\nPut a saved number on your home screen\nPremium, pay once: no ads, start at a set time on a date or chosen days, keys after an answer, more looks\nFixed redialing that could stop on \"Calling…\""),
     "prayer-times": ("2026-09-26", "Full athan playback with a Stop button, custom athan sounds from your phone, a new Abdul Basit Abdus Samad athan, correct prayer times during daylight saving, and automatic city and method update when you travel."),
     "paper-trick": ("2026-11-09", "First release of the Papertrick Show: 150 trick puzzles across 7 worlds."),
-    "directchat": ("2026-02-25", None),
+    "directchat": ("2026-03-03", None),
     "apk-extractor": ("2026-10-17", "New Pro: auto-backup apps when they update, keep old versions to roll back, and back up many apps at once\nSplit apps from Google Play are now saved as .apks with every part included\nFixed app icons sometimes showing on the wrong app while scrolling\nNew look for the upgrade screen and bug fixes"),
 }
 
@@ -264,6 +266,8 @@ POSTS = load_posts()
 
 
 def shots(a, prefix="s"):
+    if a["slug"] in IOS_ONLY:
+        prefix = "ios"
     d = ROOT / "img" / a["slug"]
     return sorted((p.name for p in d.glob(f"{prefix}[0-9]*.webp")), key=lambda n: int(n[len(prefix):-5]))
 
@@ -341,10 +345,14 @@ def foot():
 def store_attrs(a):
     """The link opens Google Play. On iPhone and iPad, js/store.js swaps in the App Store page."""
     ios = IOS.get(a["slug"])
+    if a["slug"] in IOS_ONLY:
+        return f'href="{ios}"'
     return f'href="{PLAY}{a["pkg"]}"' + (f' data-ios="{ios}"' if ios else "")
 
 
 def platforms(a):
+    if a["slug"] in IOS_ONLY:
+        return "iPhone"
     return "Android and iPhone" if a["slug"] in IOS else "Android"
 
 
@@ -353,9 +361,11 @@ def get_app(a):
     ios = IOS.get(a["slug"])
     apple = (f'<a href="{ios}"><img src="/img/app-store-badge.svg" width="120" height="40" alt="Download {name} on the App Store"></a>'
              if ios else "")
+    only = a["slug"] in IOS_ONLY
+    play = "" if only else f'<a href="{PLAY}{a["pkg"]}"><img class="play-badge" src="/img/google-play-badge.png" width="646" height="250" alt="Get {name} on Google Play"></a>'
     return f"""<div class="get">
-        <a class="btn get-btn" {store_attrs(a)}>Get the app</a>
-        <div class="badges"><a href="{PLAY}{a["pkg"]}"><img class="play-badge" src="/img/google-play-badge.png" width="646" height="250" alt="Get {name} on Google Play"></a>{apple}</div>
+        <a class="btn get-btn" {store_attrs(a)}>{"Get it on the App Store" if only else "Get the app"}</a>
+        <div class="badges">{play}{apple}</div>
       </div>"""
 
 
@@ -364,7 +374,7 @@ def row(a):
     return f"""<li class="row" style="--accent:{a['accent']}">
   <img class="icon" src="/img/{a['slug']}/icon.webp" width="56" height="56" alt="" loading="lazy">
   <div class="row-text">
-    <h3><a class="stretch" {store_attrs(a)}>{name}<span class="sr">, open in your app store</span></a></h3>
+    <h3><a class="stretch" {store_attrs(a)}>{name}<span class="sr">, open {"on the App Store" if a['slug'] in IOS_ONLY else "in your app store"}</span></a></h3>
     <p>{escape(a['tagline'])}</p>
   </div>
   <p class="row-os">{platforms(a)}</p>
@@ -392,14 +402,15 @@ def home():
 """
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "GO Apps", "url": SITE + "/",
           "sameAs": [DEV_PAGE]}
-    desc = f"GO Apps makes {len(APPS)} apps for Android, {len(IOS)} of them also for iPhone and iPad: app lockers, focus and notification tools, a redialer, a launcher, utilities and logic puzzles."
+    android = len(APPS) - len(IOS_ONLY)
+    desc = f"GO Apps makes {android} apps for Android and {len(IOS)} for iPhone and iPad: app lockers, focus and notification tools, a redialer, a launcher, utilities and logic puzzles."
     return (head("GO Apps: everyday apps and puzzles for Android and iPhone", desc, "/", "/img/og-home.png",
                  f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
             + f"""<section class="hero">
   <div class="wrap hero-in">
     <h1>Everyday apps and puzzles for Android and iPhone.</h1>
     <div class="hero-side">
-      <p class="lede">GO Apps publishes {len(APPS)} apps on Google Play, {len(IOS)} of them also on the App Store. Most work offline, need no account and keep what you do on your phone.</p>
+      <p class="lede">GO Apps publishes {android} apps on Google Play and {len(IOS)} on the App Store. Most work offline, need no account and keep what you do on your phone.</p>
       <p class="hero-links"><a class="btn" href="#apps">See all {len(APPS)} apps</a> <a class="link" href="{DEV_PAGE}">GO Apps on Google Play</a></p>
     </div>
   </div>
@@ -493,7 +504,7 @@ def feed():
 
 def ios_row(a):
     ios = shots(a, "ios")
-    if not ios:
+    if not ios or a["slug"] in IOS_ONLY:
         return ""
     imgs = "".join(
         f'<li><img src="/img/{a["slug"]}/{s}" alt="{escape(a["name"])} on iPhone, screenshot {i} of {len(ios)}" width="{size(a, s)[0]}" height="{size(a, s)[1]}" loading="lazy"></li>'
@@ -511,13 +522,15 @@ def label(t):
 def howto(a):
     steps, tips = HOWTO[a["slug"]]
     return (f'<h2 id="how-to">How to {"play" if a["group"] == "games" else "use"} {escape(a["name"])}</h2>\n'
-            + ('<p class="meta">These steps are for Android. The iPhone app is a little different.</p>\n' if a["slug"] in IOS and a["group"] != "games" else "")
+            + ('<p class="meta">These steps are for Android. The iPhone app is a little different.</p>\n' if a["slug"] in IOS and a["slug"] not in IOS_ONLY and a["group"] != "games" else "")
             + f'<ol class="steps">{"".join(f"<li>{label(s)}</li>" for s in steps)}</ol>\n'
             f'<h3>Good to know</h3>\n<ul>{"".join(f"<li>{label(t)}</li>" for t in tips)}</ul>')
 
 
 def promo(a):
     """The short video made by videos.py."""
+    if a["slug"] in IOS_ONLY:
+        return ""
     v = f"/img/{a['slug']}/promo"
     return (f'<figure class="promo"><video controls playsinline muted preload="none" width="1280" height="720" poster="{v}.jpg" src="{v}.mp4" '
             f'aria-label="{escape(a["name"])} video"></video><figcaption>{escape(a["name"])} in under 20 seconds. No sound.</figcaption></figure>')
@@ -530,15 +543,16 @@ def app_page(a):
     feats = "".join(f"<li>{escape(f)}</li>" for f in a["features"])
     group = next(g for g in GROUPS if g[0] == a["group"])
     more = [b for b in APPS if b["group"] == a["group"] and b is not a][:3]
+    only = a["slug"] in IOS_ONLY
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": a["full"],
-          "operatingSystem": "Android, iOS" if a["slug"] in IOS else "Android", "applicationCategory": "GameApplication" if a["group"] == "games" else "UtilitiesApplication",
-          "description": a["tagline"], "url": SITE + f"/apps/{a['slug']}/", "installUrl": PLAY + a["pkg"],
+          "operatingSystem": "iOS" if only else "Android, iOS" if a["slug"] in IOS else "Android", "applicationCategory": "GameApplication" if a["group"] == "games" else "UtilitiesApplication",
+          "description": a["tagline"], "url": SITE + f"/apps/{a['slug']}/", "installUrl": IOS[a["slug"]] if only else PLAY + a["pkg"],
           "image": SITE + f"/img/{a['slug']}/icon.webp", "publisher": {"@type": "Organization", "name": "GO Apps"}}
     video = {"@context": "https://schema.org", "@type": "VideoObject", "name": f"{a['name']} promo video", "description": a["tagline"],
              "thumbnailUrl": SITE + f"/img/{a['slug']}/promo.jpg", "contentUrl": SITE + f"/img/{a['slug']}/promo.mp4", "uploadDate": "2026-12-24T00:00:00+00:00"}
     title = f"{a['full']} for {platforms(a)} | GO Apps"
     return (head(title, a["tagline"], f"/apps/{a['slug']}/", f"/img/{a['slug']}/og.jpg",
-                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<script type="application/ld+json">{json.dumps(video)}</script>\n')
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + ("" if only else f'<script type="application/ld+json">{json.dumps(video)}</script>\n'))
             + f"""<section class="app-hero" style="--accent:{a['accent']}">
   <div class="wrap app-hero-in">
     <div class="app-hero-text">
@@ -569,9 +583,9 @@ def app_page(a):
   <aside class="facts" aria-label="Details">
     <dl>
       <dt>Price</dt><dd>{escape(a['price'])}</dd>
-      <dt>Platform</dt><dd>{"Android, from Google Play. iPhone and iPad, from the App Store." if a["slug"] in IOS else "Android, from Google Play"}</dd>
+      <dt>Platform</dt><dd>{"iPhone and iPad with iOS 17 or later, from the App Store" if only else "Android, from Google Play. iPhone and iPad, from the App Store." if a["slug"] in IOS else "Android, from Google Play"}</dd>
       <dt>Last updated</dt><dd>{nice_date(UPDATES[a["slug"]][0])}</dd>
-      <dt>Package</dt><dd><code>{a['pkg']}</code></dd>
+      {"" if only else f"<dt>Package</dt><dd><code>{a['pkg']}</code></dd>"}
       <dt>Privacy</dt><dd><a href="/privacy/{a['slug']}/">{escape(a['name'])} privacy policy</a></dd>
     </dl>
   </aside>

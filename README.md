@@ -18,6 +18,8 @@ The app list, copy and privacy links live in `APPS` in `build.py`. Images are in
 
 Card and "Get the app" links point to Google Play. `js/store.js` swaps in the App Store page on iPhone and iPad for apps listed in `IOS` in `build.py`. Without JavaScript the links still open Google Play. On a desktop, app pages show both store badges.
 
+Apps in `IOS_ONLY` are not on Google Play. Their links open the App Store, `ios*.webp` are their main screenshots, and they have no promo video.
+
 `UPDATES` in `build.py` holds each app's "Updated on" date and "What's new" text from Google Play. Copy them again from the listings when an app updates.
 
 ## News
