@@ -581,10 +581,11 @@ def privacy():
     return (head("Privacy policy | GO Apps", "How GO Apps and this website handle your data, with links to the privacy policy of each app.", "/privacy/", "/img/og-home.png")
             + f"""<article class="wrap prose">
 <h1>Privacy policy</h1>
-<p class="meta">Last updated 18 December 2026</p>
+<p class="meta">Last updated 24 December 2026</p>
 
 <h2>This website</h2>
 <p>This website has no cookies, no analytics, no ads and no forms. It does not ask for or store any personal information. The company that hosts it may keep standard server logs, such as IP addresses and the pages requested, to run and protect the service.</p>
+<p>Links from this website to our apps on Google Play include the name of the page you came from. Google Play uses it to show us how many installs each page leads to. It doesn't identify you.</p>
 <p>Links to Google Play take you to Google's site, where <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies.</p>
 
 <h2>Our apps</h2>
@@ -643,7 +644,17 @@ def contact_line():
     return f'Use the developer email shown under "App support" on any of our <a href="{DEV_PAGE}">Google Play listings</a>.'
 
 
+def track(rel, text):
+    """Tag links to our own Play listings, so Play Console shows which page an install came from."""
+    page = rel.removesuffix(".html").removesuffix("index").strip("/").replace("/", "-") or "home"
+    ref = f"utm_source%3Dgetgoapps.com%26utm_medium%3Dwebsite%26utm_campaign%3D{page}"
+    for a in APPS:
+        text = text.replace(f'href="{PLAY}{a["pkg"]}"', f'href="{PLAY}{a["pkg"]}&amp;referrer={ref}"')
+    return text
+
+
 def write(rel, text):
+    text = track(rel, text)
     text = text.replace('href="/', f'href="{BASE}/').replace('src="/', f'src="{BASE}/')
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)

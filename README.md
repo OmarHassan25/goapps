@@ -52,3 +52,7 @@ A paragraph made only of image lines becomes a row of screenshots:
 Other apps' screenshots live in `img/rivals/` and are always credited to their developer and linked to their listing. Leave out store images that carry the other app's marketing claims (download counts, ratings, review quotes).
 
 App pages also show `img/<app>/ios*.webp` as an "On iPhone" row (App Store screenshots) and `og.jpg`, the Play feature graphic.
+
+## Install tracking
+
+`track()` in `build.py` adds a `referrer` tag to every link to our own Google Play listings. The campaign is the page the link is on (`home`, `apps-latch`, `news-…`). Links to other developers' apps and App Store links are not tagged. The site itself sets no cookies and runs no analytics.
