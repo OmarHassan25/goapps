@@ -195,11 +195,12 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
 .promo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; background: var(--band); }
 .promo figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; }
 #how-to { margin-top: 48px; scroll-margin-top: 24px; }
-.steps ~ ul { max-width: 38em; padding-left: 1.4em; }
+.steps ~ ul { max-width: 38em; padding-inline: 1.4em 0; }
 .steps { list-style: none; counter-reset: step; max-width: 40em; padding: 0; margin: 24px 0 0; font-size: 1.05rem; display: grid; gap: 16px; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: start; }
 .steps li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--field); color: var(--on); font: 800 1.25rem/1 var(--display); }
 .steps li > span { padding-top: 8px; }
+.steps + p { margin-top: 24px; }
 .steps + h3 { margin: 28px 0 8px; }
 .steps ~ ul:not([class]) li { margin-bottom: 8px; }
 .feature { width: 100%; max-width: 720px; border-radius: 16px; margin-top: 40px; border: 1px solid var(--line); }
@@ -208,7 +209,7 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
 .gallery figure { margin: 0; width: min-content; }
 .gallery img { height: 360px; width: auto; max-width: none; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
 .gallery figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; max-width: 240px; line-height: 1.4; }
-@media (max-width: 560px) { .gallery img { height: 300px; } .gallery { margin-right: -16px; } }
+@media (max-width: 560px) { .gallery img { height: 300px; } .gallery { margin-inline-end: -16px; } }
 
 /* news */
 .news-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 36px; }
@@ -229,17 +230,22 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
 .checked { display: inline-block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: .95rem; }
 .table-wrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .table-wrap table { border-collapse: collapse; min-width: 640px; width: 100%; font-size: .95rem; }
-.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.table-wrap th, .table-wrap td { text-align: start; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
 .table-wrap tr:last-child > * { border-bottom: 0; }
 .table-wrap thead th { font-size: .85rem; background: var(--band); }
 .table-wrap tbody th { font-weight: 600; width: 24%; }
-.table-wrap tbody th, .table-wrap thead th:first-child { position: sticky; left: 0; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+.table-wrap tbody th, .table-wrap thead th:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
 .table-wrap thead th:first-child { background: var(--band); }
+
+/* Arabic posts: the display font is Latin only */
+:is(.post, .news-list li)[dir="rtl"] { --display: system-ui, "Geeza Pro", "Noto Sans Arabic", sans-serif; font-family: var(--display); }
+[dir="rtl"] .table-wrap table { min-width: 0; }
+[dir="rtl"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
 
 /* text pages */
 .prose { max-width: 760px; padding-top: clamp(40px, 7vw, 80px); }
 .prose h2 { margin-top: 1.6em; font-size: 1.45rem; }
-.prose ul { padding-left: 1.2em; }
+.prose ul { padding-inline: 1.2em 0; }
 .prose li { margin-bottom: .4em; }
 .big { font-size: clamp(1.3rem, 3vw, 1.8rem); font-weight: 650; word-break: break-word; }
 .cols { columns: 2; column-gap: 32px; }
@@ -281,7 +287,8 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
   .foot { margin-top: 80px; }
   .foot-icons img { width: 44px; height: 44px; border-radius: 11px; }
   .cols { columns: 1; }
-  .table-wrap { margin-right: -16px; border-radius: 12px 0 0 12px; }
+  .table-wrap { margin-inline-end: -16px; border-start-end-radius: 0; border-end-end-radius: 0; }
+  [dir="rtl"] .table-wrap { margin: 0 0 1.4em; border-radius: 12px; }
   .table-wrap tbody th { width: auto; min-width: 118px; }
 }
 

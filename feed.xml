@@ -3,7 +3,7 @@
 <channel>
   <title>GO Apps news</title>
   <link>https://getgoapps.com/news/</link>
-  <description>Release notes and comparisons for GO Apps' Android and iPhone apps.</description>
+  <description>Release notes, guides and comparisons for GO Apps' Android and iPhone apps.</description>
   <language>en</language>
   <item>
     <title>WaveLauncher adds a weather view, widget pages and widget stacks</title>
@@ -20,6 +20,13 @@
     <description>Three minimal Android launchers side by side: price, ads, one-hand alphabet scrolling, widgets, notifications on the home screen and what each listing says about privacy.</description>
   </item>
   <item>
+    <title>How to use a big Android phone with one hand</title>
+    <link>https://getgoapps.com/news/use-big-phone-one-hand/</link>
+    <guid>https://getgoapps.com/news/use-big-phone-one-hand/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Android can pull the top of the screen down to your thumb. A launcher can also keep your apps in the lower half, so you need that less often.</description>
+  </item>
+  <item>
     <title>ToolBox Pro 1.9 for iPhone adds a protractor and steadier sensors</title>
     <link>https://getgoapps.com/news/toolbox-pro-1-9-iphone/</link>
     <guid>https://getgoapps.com/news/toolbox-pro-1-9-iphone/</guid>
@@ -32,6 +39,20 @@
     <guid>https://getgoapps.com/news/stardoku-new-look-and-iphone/</guid>
     <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
     <description>Stardoku&#x27;s 1 December update redraws the whole game as a glowing night sky, adds an introduction for new players and a level-by-level map. The game is now on the App Store too.</description>
+  </item>
+  <item>
+    <title>How to save an Android app as an APK before you delete it</title>
+    <link>https://getgoapps.com/news/save-android-app-as-apk/</link>
+    <guid>https://getgoapps.com/news/save-android-app-as-apk/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Save the installer of an app that&#x27;s already on your phone, delete the app, and install it again later without the store.</description>
+  </item>
+  <item>
+    <title>How to read a deleted message on Android</title>
+    <link>https://getgoapps.com/news/read-deleted-messages-android/</link>
+    <guid>https://getgoapps.com/news/read-deleted-messages-android/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>If a message showed up as a notification before the sender deleted it, your phone can keep the text. You have to turn that on before it happens.</description>
   </item>
   <item>
     <title>Muslim Prayer Times plays the full athan, with your own sounds</title>
@@ -48,6 +69,27 @@
     <description>The Papertrick Show came out on Google Play on 9 November 2026 with 150 trick puzzles across 7 worlds.</description>
   </item>
   <item>
+    <title>How to message a WhatsApp number without saving it</title>
+    <link>https://getgoapps.com/news/message-whatsapp-without-saving-number/</link>
+    <guid>https://getgoapps.com/news/message-whatsapp-without-saving-number/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Open a WhatsApp chat with a courier, a seller or a shop without adding them to your contacts. One way needs no app at all.</description>
+  </item>
+  <item>
+    <title>كيف تضبط مواقيت الصلاة والأذان على هاتف أندرويد</title>
+    <link>https://getgoapps.com/news/mawaqit-adhan-android-arabic/</link>
+    <guid>https://getgoapps.com/news/mawaqit-adhan-android-arabic/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>إذا كانت المواقيت في هاتفك تختلف عن مسجدك ببضع دقائق، فالسبب غالبًا طريقة الحساب. هذا الدليل يشرح كيف تختارها وكيف تضبط صوت الأذان لكل صلاة.</description>
+  </item>
+  <item>
+    <title>How to lock WhatsApp with your fingerprint on Android</title>
+    <link>https://getgoapps.com/news/lock-whatsapp-with-fingerprint/</link>
+    <guid>https://getgoapps.com/news/lock-whatsapp-with-fingerprint/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>WhatsApp has its own fingerprint lock, and for WhatsApp alone it&#x27;s all you need. Here is how to turn it on, and how to lock your other apps too.</description>
+  </item>
+  <item>
     <title>Latch now sets up in 3 screens and suggests your first rule</title>
     <link>https://getgoapps.com/news/latch-easier-setup/</link>
     <guid>https://getgoapps.com/news/latch-easier-setup/</guid>
@@ -62,11 +104,46 @@
     <description>Hush, Notification History Log by ZipoApps and Notification History by schneider side by side: price, ads, how long history is kept, export, blocking and internet use.</description>
   </item>
   <item>
+    <title>How to solve two-star puzzles</title>
+    <link>https://getgoapps.com/news/how-to-solve-two-star-puzzles/</link>
+    <guid>https://getgoapps.com/news/how-to-solve-two-star-puzzles/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Two stars in every row, column and region changes how you solve the board. These are the moves to look for, in the order we try them.</description>
+  </item>
+  <item>
+    <title>How to solve cat logic puzzles without guessing</title>
+    <link>https://getgoapps.com/news/how-to-solve-cat-puzzles/</link>
+    <guid>https://getgoapps.com/news/how-to-solve-cat-puzzles/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>One cat in every row, column and colour, and no two cats touching. We solve a small board step by step, then list the moves that work on bigger ones.</description>
+  </item>
+  <item>
+    <title>How to check if something is level with your phone</title>
+    <link>https://getgoapps.com/news/check-level-with-phone/</link>
+    <guid>https://getgoapps.com/news/check-level-with-phone/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Your phone can stand in for a spirit level when you hang a shelf or a picture. Here is how to hold it, and a quick test to see if you can trust it.</description>
+  </item>
+  <item>
     <title>Catsdoku is out on Android and iPhone</title>
     <link>https://getgoapps.com/news/catsdoku-first-release/</link>
     <guid>https://getgoapps.com/news/catsdoku-first-release/</guid>
     <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
     <description>Catsdoku, a logic puzzle about finding a home for every cat, came out on Google Play on 30 November and on the App Store on 1 December 2026.</description>
+  </item>
+  <item>
+    <title>How to block apps at set times on Android</title>
+    <link>https://getgoapps.com/news/block-apps-at-set-times/</link>
+    <guid>https://getgoapps.com/news/block-apps-at-set-times/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Block social apps during work or after bedtime, first with the tools your phone already has, then with a lock that&#x27;s harder to switch off.</description>
+  </item>
+  <item>
+    <title>How to auto redial a busy number on Android</title>
+    <link>https://getgoapps.com/news/auto-redial-busy-number-android/</link>
+    <guid>https://getgoapps.com/news/auto-redial-busy-number-android/</guid>
+    <pubDate>Thu, 24 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Most Android phones can&#x27;t keep calling a busy line by themselves. Here is how to set one up to call again until someone answers.</description>
   </item>
   <item>
     <title>App Lock locks camera and other apps almost instantly on Samsung</title>

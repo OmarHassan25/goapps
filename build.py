@@ -225,14 +225,20 @@ UPDATES = {
 }
 
 
-def nice_date(iso):
+AR_MONTHS = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
+
+
+def nice_date(iso, lang="en"):
     d = date.fromisoformat(iso)
+    if lang == "ar":
+        return f"{d.day} {AR_MONTHS[d.month - 1]} {d.year}"
     return f"{d.day} {d.strftime('%B %Y')}"
 
 
 def inline(t):
     t = escape(t, quote=False)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
 
 
@@ -255,7 +261,7 @@ def gallery(lines):
 
 
 def markdown(text):
-    """The small Markdown subset the posts use: ## headings, - lists, | tables, paragraphs, links, bold."""
+    """The small Markdown subset the posts use: ## headings, - lists, 1. steps, | tables, paragraphs, links, bold, `code`."""
     out = []
     for block in text.strip().split("\n\n"):
         lines = block.strip().split("\n")
@@ -263,6 +269,8 @@ def markdown(text):
             out.append(f"<h2>{inline(lines[0][3:])}</h2>")
         elif all(l.startswith("- ") for l in lines):
             out.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            out.append('<ol class="steps">' + "".join(f"<li><span>{inline(l.split('. ', 1)[1])}</span></li>" for l in lines) + "</ol>")
         elif all(l.startswith("![") for l in lines):
             out.append(gallery(lines))
         elif lines[0].startswith("|"):
@@ -305,10 +313,10 @@ def size(a, s):
     return dims(f"img/{a['slug']}/{s}")
 
 
-def head(title, desc, path, og_image, extra="", style=""):
+def head(title, desc, path, og_image, extra="", style="", lang="en"):
     url = SITE + path
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -331,8 +339,8 @@ def head(title, desc, path, og_image, extra="", style=""):
 <script src="/js/store.js" defer></script>
 {extra}</head>
 <body{f' class="app-page" style="{style}"' if style else ""}>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<a class="skip" lang="en" href="#main">Skip to content</a>
+<header class="top" lang="en">
   <div class="wrap top-in">
     <a class="brand" href="/" aria-label="GO Apps home"><span class="mark" aria-hidden="true">GO</span> Apps</a>
     <nav aria-label="Main">
@@ -350,7 +358,7 @@ def head(title, desc, path, og_image, extra="", style=""):
 def foot():
     icons = "".join(f'<li><a href="/apps/{a["slug"]}/"><img src="/img/{a["slug"]}/icon.webp" width="56" height="56" alt="{escape(a["name"])}" loading="lazy"></a></li>' for a in APPS)
     return f"""</main>
-<footer class="foot">
+<footer class="foot" lang="en">
   <div class="wrap foot-in">
     <ul class="foot-icons" aria-label="All our apps">{icons}</ul>
     <p><strong>GO Apps</strong> publishes apps on <a href="{DEV_PAGE}">Google Play</a> and the App Store.</p>
@@ -430,6 +438,7 @@ def home():
 """
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "GO Apps", "url": SITE + "/",
           "sameAs": [DEV_PAGE]}
+    latest = [p for i, p in enumerate(POSTS) if p["app"] not in {q["app"] for q in POSTS[:i]}][:3]  # one per app
     android = len(APPS) - len(IOS_ONLY)
     desc = f"GO Apps makes {android} apps for Android and {len(IOS)} for iPhone and iPad: app lockers, focus and notification tools, a redialer, a launcher, utilities and logic puzzles."
     return (head("GO Apps: everyday apps and puzzles for Android and iPhone", desc, "/", "/img/og-home.png",
@@ -448,7 +457,7 @@ def home():
 {sections}</div>
 <section class="wrap group" aria-labelledby="h-news">
   <div class="group-head"><h2 id="h-news">News and updates</h2><p><a href="/news/">All posts</a> or <a href="/feed.xml">RSS</a></p></div>
-  <ul class="news-list">{"".join(post_item(p) for p in POSTS[:3])}</ul>
+  <ul class="news-list">{"".join(post_item(p) for p in latest)}</ul>
 </section>
 """ + foot())
 
@@ -466,25 +475,33 @@ def app_news(a):
     mine = [p for p in POSTS if p["app"] == a["slug"]]
     if not mine:
         return ""
-    return '<div class="app-news"><h2>News</h2><ul class="news-list">' + "".join(post_item(p) for p in mine) + "</ul></div>"
+    return '<div class="app-news"><h2>News and guides</h2><ul class="news-list">' + "".join(post_item(p) for p in mine) + "</ul></div>"
+
+
+def tags(p):
+    return "دليل" if p.get("lang") == "ar" else escape(", ".join(p["tags"]))
 
 
 def post_item(p):
-    return f"""<li><img class="news-icon" src="/img/{p['app']}/icon.webp" width="64" height="64" alt="" loading="lazy"><div><p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time><span>{escape(BY_SLUG[p['app']]['name'])}</span><span class="tag">{escape(', '.join(p['tags']))}</span></p>
+    rtl = ' lang="ar" dir="rtl"' if p.get("lang") == "ar" else ""
+    return f"""<li{rtl}><img class="news-icon" src="/img/{p['app']}/icon.webp" width="64" height="64" alt="" loading="lazy"><div><p class="meta"><time datetime="{p['date']}">{nice_date(p['date'], p.get('lang'))}</time><span>{escape(BY_SLUG[p['app']]['name'])}</span><span class="tag">{tags(p)}</span></p>
 <h3><a href="/news/{p['slug']}/">{inline(p['title'])}</a></h3><p>{escape(p['summary'])}</p></div></li>"""
 
 
 def news_index():
     comp = [p for p in POSTS if "comparison" in p["tags"]]
-    rel = [p for p in POSTS if p not in comp]
-    items = (f'<p class="jump"><a href="#releases">News ({len(rel)})</a> <a href="#comparisons">Comparisons ({len(comp)})</a></p>'
+    guides = [p for p in POSTS if "guide" in p["tags"]]
+    rel = [p for p in POSTS if p not in comp + guides]
+    items = (f'<p class="jump"><a href="#releases">News ({len(rel)})</a> <a href="#guides">Guides ({len(guides)})</a> <a href="#comparisons">Comparisons ({len(comp)})</a></p>'
              f'<h2 id="releases">News</h2><ul class="news-list">{"".join(post_item(p) for p in rel)}</ul>'
+             f'<h2 id="guides">Guides</h2><p>How to do one thing on your phone, including the ways that need no extra app.</p>'
+             f'<ul class="news-list">{"".join(post_item(p) for p in guides)}</ul>'
              f'<h2 id="comparisons">Comparisons</h2><p>Our apps next to other apps, using only what each Google Play listing says.</p>'
              f'<ul class="news-list">{"".join(post_item(p) for p in comp)}</ul>')
-    return (head("News and updates | GO Apps", "Release notes and fair comparisons for GO Apps' Android and iPhone apps.", "/news/", "/img/og-home.png")
+    return (head("News and updates | GO Apps", "Release notes, how-to guides and fair comparisons for GO Apps' Android and iPhone apps.", "/news/", "/img/og-home.png")
             + f"""<article class="wrap prose">
 <h1>News and updates</h1>
-<p class="lede">Release notes for our apps, and comparisons with other apps built only from public store listings. <a href="/feed.xml">Follow with RSS</a>.</p>
+<p class="lede">Release notes for our apps, how-to guides, and comparisons with other apps built only from public store listings. <a href="/feed.xml">Follow with RSS</a>.</p>
 {items}
 </article>
 """ + foot())
@@ -492,15 +509,16 @@ def news_index():
 
 def post_page(p):
     a = BY_SLUG[p["app"]]
+    ar = p.get("lang") == "ar"
     checked = f'<p class="checked">Store listings checked on {nice_date(p["checked"])}.</p>' if p.get("checked") else ""
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
-          "description": p["summary"], "url": SITE + f"/news/{p['slug']}/", "publisher": {"@type": "Organization", "name": "GO Apps"}}
+          "description": p["summary"], "inLanguage": p.get("lang", "en"), "url": SITE + f"/news/{p['slug']}/", "publisher": {"@type": "Organization", "name": "GO Apps"}}
     return (head(f"{p['title']} | GO Apps", p["summary"], f"/news/{p['slug']}/", f"/img/{a['slug']}/og.jpg",
-                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
-            + f"""<article class="wrap prose post">
-<p class="crumb"><a href="/news/">News and updates</a></p>
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n', lang=p.get("lang", "en"))
+            + f"""<article class="wrap prose post"{' dir="rtl"' if ar else ''}>
+<p class="crumb"><a href="/news/">{'الأخبار والأدلة' if ar else 'News and updates'}</a></p>
 <h1>{inline(p['title'])}</h1>
-<p class="meta"><time datetime="{p['date']}">{nice_date(p['date'])}</time><a href="/apps/{a['slug']}/">{escape(a['name'])}</a><span class="tag">{escape(', '.join(p['tags']))}</span></p>
+<p class="meta"><time datetime="{p['date']}">{nice_date(p['date'], p.get('lang'))}</time><a href="/apps/{a['slug']}/">{escape(a['name'])}</a><span class="tag">{tags(p)}</span></p>
 {checked}
 {p['html']}
 </article>
@@ -523,7 +541,7 @@ def feed():
 <channel>
   <title>GO Apps news</title>
   <link>{SITE}/news/</link>
-  <description>Release notes and comparisons for GO Apps' Android and iPhone apps.</description>
+  <description>Release notes, guides and comparisons for GO Apps' Android and iPhone apps.</description>
   <language>en</language>
 {items}</channel>
 </rss>
