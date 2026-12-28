@@ -70,6 +70,18 @@ APPS = [
                    "A searchable history that keeps messages the sender deleted"],
          price="Free, with no ads. Hush Pro is a one-time purchase for custom rules and more digests."),
 
+    dict(slug="resaid", name="Resaid", full="Resaid - Unsent Messages", pkg="com.goapps.resaid",
+         group="privacy", accent="#0f5a5a",
+         tagline="Read messages after they are deleted. Everything stays on your phone.",
+         about="Resaid saves the words of a message when its notification arrives. If the sender deletes the message, you can still read it, in the chat where it was. It can't bring back messages from before you installed it.",
+         features=["Deleted messages stay in the chat, marked with the time they were deleted",
+                   "Both versions of a message that someone edited",
+                   "An alert with the words when a message is deleted",
+                   "The notifications of your other apps, and you choose which apps it saves",
+                   "Search, also in Arabic with or without vowel marks",
+                   "An encrypted database on your phone, and a lock with your fingerprint, face or phone PIN"],
+         price="Free, with ads and the last 7 days to read. Resaid Pro is a one-time purchase or a yearly subscription, with the full history and no ads."),
+
     dict(slug="auto-redial", name="Auto Redial Pro", full="Auto Redial Pro", pkg="com.goapps.autoredial",
          group="tools", accent="#2f5fe0",
          tagline="Calls a busy number again and again until someone answers.",
@@ -172,7 +184,7 @@ BY_SLUG = {a["slug"]: a for a in APPS}
 
 # The background colour behind each app on the home page and its own page, taken from its icon or main screen.
 FIELD = {
-    "app-lock": "#cfc8ff", "app-lock-pro": "#ffc247", "latch": "#5a35e0", "hush": "#0d1a24",
+    "app-lock": "#cfc8ff", "app-lock-pro": "#ffc247", "latch": "#5a35e0", "hush": "#0d1a24", "resaid": "#c5f3e4",
     "auto-redial": "#1f5fe0", "directchat": "#1b7f60", "wavelauncher": "#a9e4cf", "toolbox-pro": "#ff9d5c",
     "apk-extractor": "#b9d8ff", "prayer-times": "#10314a",
     "stardoku": "#2b1163", "catsdoku": "#ffb3cf", "paper-trick": "#c5301f",
@@ -207,6 +219,10 @@ IOS = {
 # Not on Google Play. Their ios*.webp images are the main screenshots, and they have no promo video.
 IOS_ONLY = {"directchat"}
 
+# In review at Google Play: shown as "Coming soon", with no store link, video or "What's new".
+# When the store page opens: empty this set, set the date in UPDATES and add the launch article.
+SOON = {"resaid"}
+
 # "Updated on" and "What's new" from each Google Play listing, checked 23 December 2026.
 UPDATES = {
     "app-lock-pro": ("2026-12-19", "Fixed a crash that could happen after you restart your phone. App Lock now starts protecting your locked apps sooner after the first unlock."),
@@ -216,6 +232,7 @@ UPDATES = {
     "app-lock": ("2026-12-23", "Camera and other apps now lock almost instantly on Samsung phones, including One UI 9. App Lock no longer shows the \"displaying over other apps\" notice, and it stays in Recents behind your PIN."),
     "catsdoku": ("2026-11-30", "First release."),
     "hush": ("2026-10-14", None),
+    "resaid": ("2026-12-28", "First release."),
     "wavelauncher": ("2026-12-18", "New weather view: 24 hours, 7 days, wind and humidity\nWidget pages: put a widget anywhere\nWidget stacks: swipe left or right, so lists inside can scroll\nFoldables: two apps per row when unfolded\nNew Help in Settings: answers about every feature, with search\nFolders: choose a gray or black background in Settings, Home screen\nIcons only: favorites without names\nOne-line notification cards: tap one to read the message"),
     "auto-redial": ("2026-12-18", "New look: three home screens, a keypad and history\nTells a real answer from a busy line or no answer\n0-second wait, a ring limit and a time limit for the session\nPut a saved number on your home screen\nPremium, pay once: no ads, start at a set time on a date or chosen days, keys after an answer, more looks\nFixed redialing that could stop on \"Calling…\""),
     "prayer-times": ("2026-09-26", "Full athan playback with a Stop button, custom athan sounds from your phone, a new Abdul Basit Abdus Samad athan, correct prayer times during daylight saving, and automatic city and method update when you travel."),
@@ -379,6 +396,8 @@ def foot():
 
 def store_attrs(a):
     """The link opens Google Play. On iPhone and iPad, js/store.js swaps in the App Store page."""
+    if a["slug"] in SOON:
+        return f'href="/apps/{a["slug"]}/"'
     ios = IOS.get(a["slug"])
     if a["slug"] in IOS_ONLY:
         return f'href="{ios}"'
@@ -392,6 +411,8 @@ def platforms(a):
 
 
 def get_app(a):
+    if a["slug"] in SOON:
+        return '<p class="soon">Coming soon to Google Play</p>'
     name = escape(a["name"])
     ios = IOS.get(a["slug"])
     apple = (f'<a href="{ios}"><img src="/img/app-store-badge.svg" width="120" height="40" alt="Download {name} on the App Store"></a>'
@@ -411,9 +432,9 @@ def row(a):
     return f"""<li class="tile" style="{field(a['slug'])}">
   <div class="tile-text">
     <img class="icon" src="/img/{a['slug']}/icon.webp" width="64" height="64" alt="" loading="lazy">
-    <h3><a class="stretch" {store_attrs(a)}>{name}<span class="sr">, open {"on the App Store" if a['slug'] in IOS_ONLY else "in your app store"}</span></a></h3>
+    <h3><a class="stretch" {store_attrs(a)}>{name}{"" if a['slug'] in SOON else f'<span class="sr">, open {"on the App Store" if a["slug"] in IOS_ONLY else "in your app store"}</span>'}</a></h3>
     <p>{escape(a['tagline'])}</p>
-    <p class="tile-more"><a href="/apps/{a['slug']}/">About<span class="sr"> {name}</span></a> <span>{platforms(a)}</span></p>
+    <p class="tile-more"><a href="/apps/{a['slug']}/">About<span class="sr"> {name}</span></a> <span>{"Coming soon to Android" if a['slug'] in SOON else platforms(a)}</span></p>
   </div>
   <img class="tile-shot" src="/img/{a['slug']}/thumb.webp" width="{w}" height="{h}" alt="" loading="lazy">
 </li>"""
@@ -439,7 +460,7 @@ def home():
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": "GO Apps", "url": SITE + "/",
           "sameAs": [DEV_PAGE]}
     latest = [p for i, p in enumerate(POSTS) if p["app"] not in {q["app"] for q in POSTS[:i]}][:3]  # one per app
-    android = len(APPS) - len(IOS_ONLY)
+    android = len(APPS) - len(IOS_ONLY) - len(SOON)
     desc = f"GO Apps makes {android} apps for Android and {len(IOS)} for iPhone and iPad: app lockers, focus and notification tools, a redialer, a launcher, utilities and logic puzzles."
     return (head("GO Apps: everyday apps and puzzles for Android and iPhone", desc, "/", "/img/og-home.png",
                  f'<script type="application/ld+json">{json.dumps(ld)}</script>\n')
@@ -464,7 +485,7 @@ def home():
 
 def whatsnew(a):
     when, text = UPDATES[a["slug"]]
-    if not text:
+    if not text or a["slug"] in SOON:
         return ""
     lines = text.split("\n")
     body = ("<ul>" + "".join(f"<li>{escape(l)}</li>" for l in lines) + "</ul>") if len(lines) > 1 else f"<p>{escape(text)}</p>"
@@ -574,8 +595,8 @@ def howto(a):
 
 
 def promo(a):
-    """The short video made by videos.py."""
-    if a["slug"] in IOS_ONLY:
+    """The short video made by videos.py. It ends with the Google Play badge, so not before the release."""
+    if a["slug"] in IOS_ONLY | SOON:
         return ""
     v = f"/img/{a['slug']}/promo"
     return (f'<figure class="promo"><video controls playsinline muted preload="none" width="1280" height="720" poster="{v}.jpg" src="{v}.mp4" '
@@ -592,13 +613,13 @@ def app_page(a):
     only = a["slug"] in IOS_ONLY
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": a["full"],
           "operatingSystem": "iOS" if only else "Android, iOS" if a["slug"] in IOS else "Android", "applicationCategory": "GameApplication" if a["group"] == "games" else "UtilitiesApplication",
-          "description": a["tagline"], "url": SITE + f"/apps/{a['slug']}/", "installUrl": IOS[a["slug"]] if only else PLAY + a["pkg"],
+          "description": a["tagline"], "url": SITE + f"/apps/{a['slug']}/", **({} if a["slug"] in SOON else {"installUrl": IOS[a["slug"]] if only else PLAY + a["pkg"]}),
           "image": SITE + f"/img/{a['slug']}/icon.webp", "publisher": {"@type": "Organization", "name": "GO Apps"}}
     video = {"@context": "https://schema.org", "@type": "VideoObject", "name": f"{a['name']} promo video", "description": a["tagline"],
              "thumbnailUrl": SITE + f"/img/{a['slug']}/promo.jpg", "contentUrl": SITE + f"/img/{a['slug']}/promo.mp4", "uploadDate": "2026-12-24T00:00:00+00:00"}
     title = f"{a['full']} for {platforms(a)} | GO Apps"
     return (head(title, a["tagline"], f"/apps/{a['slug']}/", f"/img/{a['slug']}/og.jpg",
-                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + ("" if only else f'<script type="application/ld+json">{json.dumps(video)}</script>\n'), field(a["slug"]))
+                 f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' + ("" if only or a["slug"] in SOON else f'<script type="application/ld+json">{json.dumps(video)}</script>\n'), field(a["slug"]))
             + f"""<section class="app-hero">
   <div class="wrap app-hero-in">
     <div class="app-hero-text">
@@ -629,8 +650,8 @@ def app_page(a):
   <aside class="facts" aria-label="Details">
     <dl>
       <dt>Price</dt><dd>{escape(a['price'])}</dd>
-      <dt>Platform</dt><dd>{"iPhone and iPad with iOS 17 or later, from the App Store" if only else "Android, from Google Play. iPhone and iPad, from the App Store." if a["slug"] in IOS else "Android, from Google Play"}</dd>
-      <dt>Last updated</dt><dd>{nice_date(UPDATES[a["slug"]][0])}</dd>
+      <dt>Platform</dt><dd>{"iPhone and iPad with iOS 17 or later, from the App Store" if only else "Android, from Google Play. iPhone and iPad, from the App Store." if a["slug"] in IOS else "Android 8 or later. Coming soon to Google Play." if a["slug"] in SOON else "Android, from Google Play"}</dd>
+      {"" if a["slug"] in SOON else f'<dt>Last updated</dt><dd>{nice_date(UPDATES[a["slug"]][0])}</dd>'}
       {"" if only else f"<dt>Package</dt><dd><code>{a['pkg']}</code></dd>"}
       <dt>Privacy</dt><dd><a href="/privacy/{a['slug']}/">{escape(a['name'])} privacy policy</a></dd>
     </dl>
@@ -684,8 +705,7 @@ def privacy():
 
 # Apps whose store page is not public yet: only the policy is served, because the app and Google Play link to it.
 # Move the app to APPS when its store page opens.
-POLICY_ONLY = [dict(slug="scanuro", name="Scanuro"), dict(slug="voltglow", name="Voltglow"),
-               dict(slug="resaid", name="Resaid")]
+POLICY_ONLY = [dict(slug="scanuro", name="Scanuro"), dict(slug="voltglow", name="Voltglow")]
 
 
 def policy(a):

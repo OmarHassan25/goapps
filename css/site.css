@@ -129,6 +129,7 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
   .tiles-privacy .tile { flex-direction: row; height: 380px; }
   .tiles-privacy .tile:nth-child(4n+1), .tiles-privacy .tile:nth-child(4n) { grid-column: span 7; }
   .tiles-privacy .tile:nth-child(4n+2), .tiles-privacy .tile:nth-child(4n+3) { grid-column: span 5; }
+  .tiles-privacy .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .tiles-privacy .tile-text { flex: 1 1 0; padding: 32px 0 32px 32px; }
   .tiles-privacy .tile-shot { flex: 0 0 auto; width: 190px; margin: 44px 28px 0 24px; align-self: stretch; object-fit: cover; object-position: top; }
   .tiles-privacy .tile:nth-child(4n+1) .tile-shot, .tiles-privacy .tile:nth-child(4n) .tile-shot { width: 240px; margin-right: 48px; }
@@ -156,6 +157,7 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
 .app-hero .get-btn { background: var(--on); color: var(--field); }
 .get { margin-top: 24px; }
 .get-btn { font-size: 1.05rem; padding: 14px 30px; }
+.soon { display: inline-block; margin: 24px 0 0; padding: 12px 24px; border: 2px solid var(--on); border-radius: 999px; font-weight: 650; }
 .badges { display: none; align-items: center; gap: 4px; }
 .badges a { border-radius: 10px; }
 .badges img { height: 48px; width: auto; }
