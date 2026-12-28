@@ -684,7 +684,8 @@ def privacy():
 
 # Apps whose store page is not public yet: only the policy is served, because the app and Google Play link to it.
 # Move the app to APPS when its store page opens.
-POLICY_ONLY = [dict(slug="scanuro", name="Scanuro"), dict(slug="voltglow", name="Voltglow")]
+POLICY_ONLY = [dict(slug="scanuro", name="Scanuro"), dict(slug="voltglow", name="Voltglow"),
+               dict(slug="resaid", name="Resaid")]
 
 
 def policy(a):
