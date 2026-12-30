@@ -105,6 +105,17 @@ APPS = [
                    "Turn a phone number or any text into a QR code",
                    "Your numbers and favorites are stored on your iPhone"],
          price="Free, with no ads."),
+    dict(slug="widgelia", name="Widgelia", full="Widgelia - Photo Widget", pkg="com.goapps.widgelia",
+         group="tools", accent="#24487c",
+         tagline="Photo, clock, calendar and to-do widgets drawn like postage stamps.",
+         about="Widgelia puts widgets on your home screen that look as if they came from the same stamp album. Pick a theme and all of them change together, with a wallpaper and app icons to match.",
+         features=["20 kinds of widget, among them photos, clock, countdown, calendar, moon phase and prayer times",
+                   "To-do lists and habits you tick off on the home screen",
+                   "60 themes, each with its own wallpaper",
+                   "App icons in the same style, for the apps you choose",
+                   "A design page for a widget of your own, with text, photos, stickers and shapes",
+                   "No account. Your photos, lists and calendar stay on your phone and in your own backups"],
+         price="Free for up to 6 widgets and 5 themes. Widgelia Pro is a subscription or a one-time purchase, with no limit on widgets and every theme, wallpaper and icon."),
     dict(slug="wavelauncher", name="WaveLauncher", full="WaveLauncher One-Hand Launcher", pkg="com.goapps.wavelauncher",
          group="tools", accent="#2fb88f",
          tagline="A minimal home screen that puts every app within reach of one thumb.",
@@ -186,7 +197,7 @@ BY_SLUG = {a["slug"]: a for a in APPS}
 FIELD = {
     "app-lock": "#cfc8ff", "app-lock-pro": "#ffc247", "latch": "#5a35e0", "hush": "#0d1a24", "resaid": "#c5f3e4",
     "auto-redial": "#1f5fe0", "directchat": "#1b7f60", "wavelauncher": "#a9e4cf", "toolbox-pro": "#ff9d5c",
-    "apk-extractor": "#b9d8ff", "prayer-times": "#10314a",
+    "apk-extractor": "#b9d8ff", "widgelia": "#ee7f64", "prayer-times": "#10314a",
     "stardoku": "#2b1163", "catsdoku": "#ffb3cf", "paper-trick": "#c5301f",
 }
 INK = "#17130f"
@@ -233,6 +244,7 @@ UPDATES = {
     "catsdoku": ("2026-11-30", "First release."),
     "hush": ("2026-10-14", None),
     "resaid": ("2026-12-28", "First release."),
+    "widgelia": ("2026-12-30", "First release."),
     "wavelauncher": ("2026-12-18", "New weather view: 24 hours, 7 days, wind and humidity\nWidget pages: put a widget anywhere\nWidget stacks: swipe left or right, so lists inside can scroll\nFoldables: two apps per row when unfolded\nNew Help in Settings: answers about every feature, with search\nFolders: choose a gray or black background in Settings, Home screen\nIcons only: favorites without names\nOne-line notification cards: tap one to read the message"),
     "auto-redial": ("2026-12-18", "New look: three home screens, a keypad and history\nTells a real answer from a busy line or no answer\n0-second wait, a ring limit and a time limit for the session\nPut a saved number on your home screen\nPremium, pay once: no ads, start at a set time on a date or chosen days, keys after an answer, more looks\nFixed redialing that could stop on \"Calling…\""),
     "prayer-times": ("2026-09-26", "Full athan playback with a Stop button, custom athan sounds from your phone, a new Abdul Basit Abdus Samad athan, correct prayer times during daylight saving, and automatic city and method update when you travel."),
@@ -705,7 +717,7 @@ def privacy():
 
 # Apps whose store page is not public yet: only the policy is served, because the app and Google Play link to it.
 # Move the app to APPS when its store page opens.
-POLICY_ONLY = [dict(slug="scanuro", name="Scanuro"), dict(slug="voltglow", name="Voltglow"), dict(slug="widgelia", name="Widgelia")]
+POLICY_ONLY = [dict(slug="scanuro", name="Scanuro"), dict(slug="voltglow", name="Voltglow")]
 
 
 def policy(a):
