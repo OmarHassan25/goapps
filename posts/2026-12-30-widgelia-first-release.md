@@ -1,10 +1,12 @@
-title: Widgelia is out: Android widgets drawn like postage stamps
+title: Coming soon: Widgelia, Android widgets drawn like postage stamps
 date: 2026-12-30
 app: widgelia
 tags: release
-summary: Widgelia is a free widget app for Android. It has 20 kinds of widget, from photos and clocks to habits and prayer times, and 60 themes that change all of them at once.
+summary: Widgelia, a free widget app for Android, is in review at Google Play. It has 20 kinds of widget, from photos and clocks to habits and prayer times, and 60 themes that change all of them at once.
 ---
 Widgets from five different apps rarely look good next to each other. We made Widgelia so that the clock, the calendar, the to-do list and the photo on your home screen look like one set. All of them are drawn like postage stamps.
+
+The app is in review at Google Play. We will add the link here when it opens.
 
 ![A home screen with clock, countdown and photo widgets](/img/widgelia/s1.webp)
 ![The same widgets in two themes](/img/widgelia/s2.webp)
@@ -44,4 +46,4 @@ Widgelia has no account. Your photos, lists and calendar stay on your phone and 
 - It isn't on iPhone.
 - Some home screen apps don't let another app add a widget. There you add it from the home screen's own widget list.
 
-Widgelia needs Android 8 or later. Get it from the [Widgelia page](/apps/widgelia/).
+Widgelia needs Android 8 or later. The [Widgelia page](/apps/widgelia/) will have the link to Google Play.

@@ -232,7 +232,7 @@ IOS_ONLY = {"directchat"}
 
 # In review at Google Play: shown as "Coming soon", with no store link, video or "What's new".
 # When the store page opens: empty this set, set the date in UPDATES and add the launch article.
-SOON = {"resaid"}
+SOON = {"resaid", "widgelia"}
 
 # "Updated on" and "What's new" from each Google Play listing, checked 23 December 2026.
 UPDATES = {
