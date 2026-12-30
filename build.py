@@ -127,6 +127,17 @@ APPS = [
                    "A Quick Settings tile that shows your scene with one tap",
                    "Alerts at the battery level you choose, and a link to your phone's own charge limit"],
          price="Free, with 5 scenes, a different Pro scene each day and ads inside the app, never on the charging scene. Voltglow Pro is one payment, with every scene and no ads."),
+    dict(slug="scanuro", name="Scanuro", full="Scanuro: PDF Scanner & OCR", pkg="com.appfactory.scanuro",
+         group="tools", accent="#115c58",
+         tagline="Scan paper to PDF, and copy the Arabic or English text on it.",
+         about="Point your camera at a page or pick a photo. Scanuro finds the edges, straightens the page and saves a PDF with no watermark. Then it shows you which folder the file is in.",
+         features=["Scan with the camera, or turn JPG and PNG images into a PDF",
+                   "Copy printed text in Arabic and in Latin letters, as in English or French",
+                   "Find a scan by a word on its pages",
+                   "Merge, split, compress, sign and mark up PDFs",
+                   "Both sides of an ID card on one A4 page",
+                   "No account. Your documents are not uploaded"],
+         price="Free with ads. Scanuro Pro is a subscription or a one-time purchase. It removes ads and adds an exact file size, passwords, page numbers, watermarks and backup."),
     dict(slug="wavelauncher", name="WaveLauncher", full="WaveLauncher One-Hand Launcher", pkg="com.goapps.wavelauncher",
          group="tools", accent="#2fb88f",
          tagline="A minimal home screen that puts every app within reach of one thumb.",
@@ -208,7 +219,7 @@ BY_SLUG = {a["slug"]: a for a in APPS}
 FIELD = {
     "app-lock": "#cfc8ff", "app-lock-pro": "#ffc247", "latch": "#5a35e0", "hush": "#0d1a24", "resaid": "#c5f3e4",
     "auto-redial": "#1f5fe0", "directchat": "#1b7f60", "wavelauncher": "#a9e4cf", "toolbox-pro": "#ff9d5c",
-    "apk-extractor": "#b9d8ff", "widgelia": "#ee7f64", "voltglow": "#0e2a2e", "prayer-times": "#10314a",
+    "apk-extractor": "#b9d8ff", "widgelia": "#ee7f64", "voltglow": "#0e2a2e", "scanuro": "#e8dfca", "prayer-times": "#10314a",
     "stardoku": "#2b1163", "catsdoku": "#ffb3cf", "paper-trick": "#c5301f",
 }
 INK = "#17130f"
@@ -243,7 +254,7 @@ IOS_ONLY = {"directchat"}
 
 # In review at Google Play: shown as "Coming soon", with no store link, video or "What's new".
 # When the store page opens: empty this set, set the date in UPDATES and add the launch article.
-SOON = {"resaid", "widgelia", "voltglow"}
+SOON = {"resaid", "widgelia", "voltglow", "scanuro"}
 
 # "Updated on" and "What's new" from each Google Play listing, checked 23 December 2026.
 UPDATES = {
@@ -257,6 +268,7 @@ UPDATES = {
     "resaid": ("2026-12-28", "First release."),
     "widgelia": ("2026-12-30", "First release."),
     "voltglow": ("2026-12-30", "First release."),
+    "scanuro": ("2026-12-30", "First release."),
     "wavelauncher": ("2026-12-18", "New weather view: 24 hours, 7 days, wind and humidity\nWidget pages: put a widget anywhere\nWidget stacks: swipe left or right, so lists inside can scroll\nFoldables: two apps per row when unfolded\nNew Help in Settings: answers about every feature, with search\nFolders: choose a gray or black background in Settings, Home screen\nIcons only: favorites without names\nOne-line notification cards: tap one to read the message"),
     "auto-redial": ("2026-12-18", "New look: three home screens, a keypad and history\nTells a real answer from a busy line or no answer\n0-second wait, a ring limit and a time limit for the session\nPut a saved number on your home screen\nPremium, pay once: no ads, start at a set time on a date or chosen days, keys after an answer, more looks\nFixed redialing that could stop on \"Calling…\""),
     "prayer-times": ("2026-09-26", "Full athan playback with a Stop button, custom athan sounds from your phone, a new Abdul Basit Abdus Samad athan, correct prayer times during daylight saving, and automatic city and method update when you travel."),
@@ -729,7 +741,7 @@ def privacy():
 
 # Apps whose store page is not public yet: only the policy is served, because the app and Google Play link to it.
 # Move the app to APPS when its store page opens.
-POLICY_ONLY = [dict(slug="scanuro", name="Scanuro")]
+POLICY_ONLY = []
 
 
 def policy(a):
