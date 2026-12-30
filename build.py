@@ -76,11 +76,11 @@ APPS = [
          about="Resaid saves the words of a message when its notification arrives. If the sender deletes the message, you can still read it, in the chat where it was. It can't bring back messages from before you installed it.",
          features=["Deleted messages stay in the chat, marked with the time they were deleted",
                    "Both versions of a message that someone edited",
-                   "An alert with the words when a message is deleted",
+                   "An alert that tells you who deleted a message. With Pro it also shows the words",
                    "The notifications of your other apps, and you choose which apps it saves",
                    "Search, also in Arabic with or without vowel marks",
                    "An encrypted database on your phone, and a lock with your fingerprint, face or phone PIN"],
-         price="Free, with ads and the last 7 days to read. Resaid Pro is a one-time purchase or a yearly subscription, with the full history and no ads."),
+         price="Free, with ads. You can read 1 deleted or edited message a day, 1 more for each ad you choose to watch, and the last 3 days. Resaid Pro is a one-time purchase or a yearly subscription, with no daily limit, the full history and no ads."),
 
     dict(slug="auto-redial", name="Auto Redial Pro", full="Auto Redial Pro", pkg="com.goapps.autoredial",
          group="tools", accent="#2f5fe0",

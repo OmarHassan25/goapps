@@ -22,7 +22,7 @@ SCENES = {
     "app-lock-pro": [("s1", "Every App Lock feature, with no ads"), ("s2", "It asks for your PIN before the app opens"), ("s5", "Keep photos and videos in an encrypted vault"), ("s7", "Skip the PIN on Wi-Fi networks you trust")],
     "latch": [("s4", "Block apps on a schedule or a daily limit"), ("s1", "Blocked apps stay blocked until the rule ends"), ("s2", "See the time you saved each day"), ("s5", "Strict mode makes you wait before you can stop it")],
     "hush": [("s1", "See which apps interrupt you most"), ("s3", "Get the rest together, at times you choose"), ("s4", "Set quiet hours for sleep and work"), ("s5", "Write a rule the way you would say it")],
-    "resaid": [("s1", "Read a message after it was deleted"), ("s3", "Get an alert that shows the deleted words"), ("s5", "Find the deleted messages in one place"), ("s6", "Choose which apps it saves")],
+    "resaid": [("s1", "Read a message after it was deleted"), ("s3", "Get an alert when a message is deleted"), ("s5", "Find the deleted messages in one place"), ("s6", "Choose which apps it saves")],
     "widgelia": [("s1", "Put widgets drawn like stamps on your home screen"), ("s4", "Tick off to-dos and habits without opening the app"), ("s5", "Give a photo the shape you like"), ("s7", "Make a widget of your own")],
     "auto-redial": [("s4", "Type a number and start redialing"), ("s2", "It calls again after each busy or missed call"), ("s3", "It stops when someone picks up"), ("s8", "See how every call ended")],
     "wavelauncher": [("s1", "Slide along the letters to reach any app"), ("s2", "Keep your favourites where your thumb rests"), ("s4", "Search apps, contacts and quick sums"), ("s3", "Show favourites as a list or a grid")],
