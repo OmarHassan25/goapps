@@ -18,7 +18,7 @@ These steps are from [Google's help page](https://support.google.com/drive/answe
 
 ## With Scanuro
 
-[Scanuro](/apps/scanuro/) is our scanner. It is in review at Google Play, so you can't install it yet. It saves the PDF in a folder on your phone and needs no account. The free version shows ads.
+[Scanuro](/apps/scanuro/) is our scanner, and it is free on Google Play. It saves the PDF in a folder on your phone and needs no account. The free version shows ads.
 
 ![The scanner with the edges of a page marked](/img/scanuro/s1.webp) The scanner marks the edges.
 ![Pages with the Adjust, Rotate, Text and Delete buttons](/img/scanuro/s2.webp) Check the pages.

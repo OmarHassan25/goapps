@@ -10,7 +10,7 @@ import subprocess, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
-from build import BY_SLUG, IOS_ONLY, ROOT
+from build import BY_SLUG, IOS_ONLY, ROOT, SOON
 
 W, H, FPS = 1280, 720, 30
 INTRO, SCENE, OUTRO, MOVE = 2.4, 3.1, 2.8, 0.55  # seconds
@@ -24,6 +24,7 @@ SCENES = {
     "hush": [("s1", "See which apps interrupt you most"), ("s3", "Get the rest together, at times you choose"), ("s4", "Set quiet hours for sleep and work"), ("s5", "Write a rule the way you would say it")],
     "resaid": [("s1", "Read a message after it was deleted"), ("s3", "Get an alert when a message is deleted"), ("s5", "Find the deleted messages in one place"), ("s6", "Choose which apps it saves")],
     "widgelia": [("s1", "Put widgets drawn like stamps on your home screen"), ("s4", "Tick off to-dos and habits without opening the app"), ("s5", "Give a photo the shape you like"), ("s7", "Make a widget of your own")],
+    "scanuro": [("s1", "Point the camera at a page. It finds the edges."), ("s3", "Copy the printed text, in Arabic or English"), ("s4", "Find a file by a word inside it"), ("s8", "See the folder your PDF is in")],
     "auto-redial": [("s4", "Type a number and start redialing"), ("s2", "It calls again after each busy or missed call"), ("s3", "It stops when someone picks up"), ("s8", "See how every call ended")],
     "wavelauncher": [("s1", "Slide along the letters to reach any app"), ("s2", "Keep your favourites where your thumb rests"), ("s4", "Search apps, contacts and quick sums"), ("s3", "Show favourites as a list or a grid")],
     "toolbox-pro": [("s1", "More than 110 tools in one app"), ("s2", "Test your phone's hardware"), ("s4", "Split a bill and work out the tip"), ("s5", "Use it in light or dark mode")],
@@ -36,11 +37,11 @@ SCENES = {
 # Where the phone's screen sits in the store screenshot: left, top, right, bottom as fractions.
 # A top that differs for one screenshot is in TOPS.
 BOX = {
-    "app-lock": (.142, .275, .858, 1), "app-lock-pro": (.142, .29, .858, 1), "latch": (.14, .185, .855, .96), "hush": (.175, .22, .825, 1), "resaid": (.138, .243, .862, 1), "widgelia": (.14, .262, .86, 1),
+    "app-lock": (.142, .275, .858, 1), "app-lock-pro": (.142, .29, .858, 1), "latch": (.14, .185, .855, .96), "hush": (.175, .22, .825, 1), "resaid": (.138, .243, .862, 1), "widgelia": (.14, .262, .86, 1), "scanuro": (.139, .322, .861, 1),
     "auto-redial": (.155, .2, .845, 1), "wavelauncher": (.228, .265, .772, .925), "toolbox-pro": (.14, .25, .86, 1),
     "apk-extractor": (.155, .23, .845, 1), "prayer-times": (0, 0, 1, 1), "stardoku": (.19, .215, .835, .955), "catsdoku": (0, 0, 1, 1), "paper-trick": (.16, .235, .86, .935),
 }
-RADIUS = {"resaid": 120}  # for a phone with rounder corners than 66
+RADIUS = {"resaid": 120, "scanuro": 132}  # for a phone with rounder corners than 66
 TOPS = {("latch", "s1"): .14, ("toolbox-pro", "s1"): .2, ("toolbox-pro", "s5"): .2}
 
 
@@ -161,7 +162,7 @@ def make(slug, font_file):
 
 if __name__ == "__main__":
     from fontTools.ttLib import TTFont
-    assert set(SCENES) == set(BY_SLUG) - IOS_ONLY
+    assert set(BY_SLUG) - IOS_ONLY - SOON <= set(SCENES) <= set(BY_SLUG)
     with tempfile.TemporaryDirectory() as tmp:
         f = TTFont(ROOT / "fonts/bricolage-latin.woff2")
         f.flavor = None

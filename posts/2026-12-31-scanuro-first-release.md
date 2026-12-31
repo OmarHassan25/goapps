@@ -1,12 +1,12 @@
-title: Coming soon: Scanuro, a PDF scanner that reads Arabic and English
-date: 2026-12-30
+title: Scanuro is out: a PDF scanner that reads Arabic and English
+date: 2026-12-31
 app: scanuro
 tags: release
-summary: Scanuro, a free PDF scanner for Android, is in review at Google Play. It saves scans with no watermark, copies printed Arabic and English text, and works without an account.
+summary: Scanuro, a free PDF scanner for Android, is now on Google Play. It saves scans with no watermark, copies printed Arabic and English text, and works without an account.
 ---
 Scanuro turns paper and photos into PDF files. It adds no watermark, needs no account, and shows you the folder each file is saved in.
 
-The app is in review at Google Play. We will add the link here when it opens.
+You can [install it from Google Play](https://play.google.com/store/apps/details?id=com.appfactory.scanuro). This article is about version 0.7.2.
 
 ![The scanner with the edges of a page marked](/img/scanuro/s1.webp)
 ![The text of a scanned contract](/img/scanuro/s3.webp)
@@ -47,4 +47,4 @@ Scanning, text reading and the PDF tools all run on your phone, and we never rec
 - It doesn't turn a PDF into a Word file.
 - It isn't on iPhone.
 
-Scanuro needs Android 8 or later and Google Play services. The [Scanuro page](/apps/scanuro/) will have the link to Google Play.
+Scanuro needs Android 8 or later and Google Play services. The [Scanuro page](/apps/scanuro/) has more pictures and the steps.

@@ -14,7 +14,7 @@ Many job, visa and university forms refuse a PDF over a limit such as 200 KB or 
 
 ## With Scanuro
 
-[Scanuro](/apps/scanuro/) is our scanner app. It is in review at Google Play, so you can't install it yet.
+[Scanuro](/apps/scanuro/) is our scanner app, free on Google Play with ads.
 
 ![The export screen with three sizes](/img/scanuro/s5.webp) Three sizes when you save a scan.
 ![The PDF tools](/img/scanuro/s6.webp) Compress a PDF you already have.

@@ -254,7 +254,7 @@ IOS_ONLY = {"directchat"}
 
 # In review at Google Play: shown as "Coming soon", with no store link, video or "What's new".
 # When the store page opens: empty this set, set the date in UPDATES and add the launch article.
-SOON = {"resaid", "widgelia", "voltglow", "scanuro"}
+SOON = {"resaid", "widgelia", "voltglow"}
 
 # "Updated on" and "What's new" from each Google Play listing, checked 23 December 2026.
 UPDATES = {
@@ -268,7 +268,7 @@ UPDATES = {
     "resaid": ("2026-12-28", "First release."),
     "widgelia": ("2026-12-30", "First release."),
     "voltglow": ("2026-12-30", "First release."),
-    "scanuro": ("2026-12-30", "First release."),
+    "scanuro": ("2026-12-26", "First release."),
     "wavelauncher": ("2026-12-18", "New weather view: 24 hours, 7 days, wind and humidity\nWidget pages: put a widget anywhere\nWidget stacks: swipe left or right, so lists inside can scroll\nFoldables: two apps per row when unfolded\nNew Help in Settings: answers about every feature, with search\nFolders: choose a gray or black background in Settings, Home screen\nIcons only: favorites without names\nOne-line notification cards: tap one to read the message"),
     "auto-redial": ("2026-12-18", "New look: three home screens, a keypad and history\nTells a real answer from a busy line or no answer\n0-second wait, a ring limit and a time limit for the session\nPut a saved number on your home screen\nPremium, pay once: no ads, start at a set time on a date or chosen days, keys after an answer, more looks\nFixed redialing that could stop on \"Calling…\""),
     "prayer-times": ("2026-09-26", "Full athan playback with a Stop button, custom athan sounds from your phone, a new Abdul Basit Abdus Samad athan, correct prayer times during daylight saving, and automatic city and method update when you travel."),
