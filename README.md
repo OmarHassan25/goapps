@@ -59,7 +59,7 @@ Each app has a background colour in `FIELD` (`build.py`), used for its tile and 
 
 ## Install tracking
 
-`track()` in `build.py` adds a `referrer` tag to every link to our own Google Play listings. The campaign is the page the link is on (`home`, `apps-latch`, `news-…`). Links to other developers' apps and App Store links are not tagged. The site sets no cookies. `js/store.js` also sends each page view and store tap to our own counter, shown on the private Visitors page. If what it sends changes, update the privacy page in `build.py`.
+`track()` in `build.py` adds a `referrer` tag to every link to our own Google Play listings. The campaign is the page the link is on (`home`, `apps-latch`, `news-…`). Links to other developers' apps and App Store links are not tagged. The site sets no cookies. `js/store.js` also sends each page view and store tap to our own counter, which no page shows. Read the totals with `python3 visits.py` in the sales Worker folder. If what it sends changes, update the privacy page in `build.py`.
 
 ## Promo videos and tutorials
 
