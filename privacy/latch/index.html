@@ -41,18 +41,20 @@
 <p>This part is for Android. <a href="#iphone">Go to the iPhone policy</a>.</p>
 <p>Latch is an app blocker by goapps that runs only on your phone.</p>
 <h2>What Latch reads</h2>
-<p>Which app is open, so it can block the apps you chose, and how long you use the apps your rules cover; the list of apps you can launch, so you can pick them; and whether its own permissions are on, for Protection health.</p>
+<p>Which app is open, so it can block the apps you chose, and how long you use the apps your rules cover; the list of apps you can launch, so you can pick them; and whether its own permissions are on, for Protection health. It also reads when the screen turns on and off and the time spent in every app, for the daily report.</p>
 <h2>Only if you turn them on</h2>
 <p>Accessibility, for blocking feeds: screen change events and view IDs in the apps you chose and in your home screen app, to close a blocked feed and to cover a blocked app's preview in Recent apps. It never reads text, messages, passwords or anything you type. Notification access, for silencing blocked apps: only which app sent a notification and its category, never what it says; notifications from blocked apps are snoozed until the block ends. The same access shows Latch which app is playing music or video, so it can pause a blocked app's media; never what is playing.</p>
 <h2>What Latch stores</h2>
-<p>Your rules, modes, essentials, strict mode state, a decision log of the last 8 days (package names and times) and minutes per app per day for the last 90 days, for Insights. With an app lock, only a salted hash of your PIN or pattern is kept; with the phone screen lock, nothing is kept. All of it stays in Latch's private storage on this phone. Uninstalling Latch deletes it.</p>
+<p>Your rules, modes, essentials, strict mode state, a decision log of the last 8 days (package names and times) and minutes per app per day for the last 90 days, for Insights. With Usage history on (Pro), Latch also keeps which apps you used and when (each app's start and end time) for 90 days on this phone, so the daily report can show earlier days. It leaves the phone only in a report you share yourself; turning it off offers to delete it. With an app lock, only a salted hash of your PIN or pattern is kept; with the phone screen lock, nothing is kept. All of it stays in Latch's private storage on this phone. Uninstalling Latch deletes it.</p>
 <h2>What Latch sends</h2>
 <p>A report when Latch crashes or freezes, through Google's Firebase Crashlytics. It contains the error and where in Latch's code it happened, the Latch version, your phone's model, Android version, free memory and storage, and a random ID for this installation. Latch does not add your rules, your app list or your app use, but an error message can name the app Latch was handling. Google keeps reports for 90 days. If you turn off Send crash reports in More, Latch sends none and deletes any that are waiting. Latch has no account, no ads and no analytics. Diagnostics are a text file that only you can share.</p>
+<h2>Offers</h2>
+<p>On the free plan, the Google Play version of Latch can show a notification when Latch Pro costs less. It arrives through Google's Firebase Cloud Messaging. For this, Google keeps a random address for this installation, the Latch version and the fact that this phone receives offers. Google's library also sends the phone's model and Android version, which Google says it never links to that address. Your rules and app use are not part of it. If you turn off Offers in More, Notifications, Latch asks Google to delete the address. With Latch Pro, your phone is not on the offers list. See <a href="https://firebase.google.com/support/privacy">Google's page on Firebase and privacy</a>.</p>
 <h2>Payments</h2>
 <p>Latch Pro is bought through the Google Play app. Google handles the payment under its own privacy policy; Latch only learns whether Pro is active. Google's purchase library may also send Google technical logs about purchases.</p>
 <h2>Contact</h2>
 <p><a href="mailto:support@getgoapps.com">support@getgoapps.com</a></p>
-<p>Last updated 12 December 2026.</p>
+<p>Last updated 31 December 2026.</p>
 <section id="iphone">
 <h2>Latch on iPhone and iPad</h2>
 <p>Effective 23 October 2026. Applies to Latch: Focus Lock &amp; Blocker for iPhone.</p>
