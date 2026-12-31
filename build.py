@@ -536,7 +536,7 @@ def app_news(a):
 
 
 def tags(p):
-    return "دليل" if p.get("lang") == "ar" else escape(", ".join(p["tags"]))
+    return ("مقارنة" if "comparison" in p["tags"] else "دليل") if p.get("lang") == "ar" else escape(", ".join(p["tags"]))
 
 
 def post_item(p):
