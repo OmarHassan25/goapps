@@ -1,4 +1,4 @@
-<p>App: Scanuro (com.appfactory.scanuro) · Developer: GO Apps · Last updated: 25 December 2026</p>
+<p>App: Scanuro (com.appfactory.scanuro) · Developer: GO Apps · Last updated: 31 December 2026</p>
 <p>Scanuro is a PDF scanner and image-to-PDF app for Android. It has no accounts, and we run no server that receives
 your files.</p>
 <h2>What stays on your phone</h2>
@@ -22,10 +22,16 @@ where the law requires a choice). You can reset or delete the advertising ID in 
 does send Google diagnostic data: phone model, Android version, app version, identifiers for the device or the
 installation, speed and error codes. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's
 ML Kit data page</a>.</p>
+<h2>Notifications (Firebase Cloud Messaging)</h2>
+<p>From version 0.7.3 the app can show notifications from us, such as news about an update or a tip. It asks for your permission
+the first time you open it. If you allow it, Google's Firebase Cloud Messaging stores an installation ID, the app version
+and the language of the app's news you receive. We send to everyone who uses a language, never to one person. If you say
+no, nothing is registered. You can turn notifications off at any time in Settings, "Notifications", and the app then
+removes its registration. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy page</a>.</p>
 <h2>Purchases (Google Play Billing)</h2>
 <p>Google Play handles purchases. We do not see your card or payment details. The app only learns whether Pro is active.</p>
 <h2>Permissions</h2>
-<p>Scanuro does not ask for the camera, photo library, contacts or location. Google's scanner takes the picture, and
+<p>Scanuro does not ask for the camera, photo library, contacts or location. It asks to show notifications, and works the same if you decline. Google's scanner takes the picture, and
 Android's photo picker gives the app only the photos you select. On Android 8 and 9 the app asks to save into your
 Documents folder. If you decline, you choose the place yourself.</p>
 <h2>Children</h2>
