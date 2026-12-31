@@ -643,8 +643,7 @@ gothamads.com, 425, DIRECT, d9c86e5dec870222
 haxmediapartners.com, 1148, RESELLER
 haxmediapartners.com, 1149, RESELLER
 haxmediapartners.com, 1150, RESELLER
-https://gothamads.com, 419, DIRECT, d9c86e5dec870222
-https://gothamads.com, 422, DIRECT, d9c86e5dec870222
+gothamads.com, 422, DIRECT, d9c86e5dec870222
 imonomy.com, 2189, RESELLER
 improvedigital.com, 1366, RESELLER
 indexexchange.com, 191332, RESELLER, 50b1c356f2c5c8fc
