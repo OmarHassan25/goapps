@@ -241,7 +241,7 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
 
 /* Arabic posts: the display font is Latin only */
 :is(.post, .news-list li)[dir="rtl"] { --display: system-ui, "Geeza Pro", "Noto Sans Arabic", sans-serif; font-family: var(--display); }
-[dir="rtl"] .table-wrap table { min-width: 0; }
+[dir="rtl"] .table-wrap table, .table-wrap table:not(:has(th:nth-child(4), td:nth-child(4))) { min-width: 0; }
 [dir="rtl"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
 
 /* text pages */
@@ -292,6 +292,7 @@ code { font: .9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word
   .table-wrap { margin-inline-end: -16px; border-start-end-radius: 0; border-end-end-radius: 0; }
   [dir="rtl"] .table-wrap { margin: 0 0 1.4em; border-radius: 12px; }
   .table-wrap tbody th { width: auto; min-width: 118px; }
+  .table-wrap table:not(:has(th:nth-child(4), td:nth-child(4))) tbody th { min-width: 0; }
 }
 
 /* App privacy policies */

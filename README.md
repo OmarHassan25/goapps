@@ -36,7 +36,7 @@ summary: One sentence for the list page and the RSS feed.
 ---
 ```
 
-`checked` is for comparison posts: the date the store listings were read. Comparisons use only facts from each app's current public store listing, link their sources, and name other apps in plain text only. Posts support `##` headings, `-` lists, `|` tables, links and bold. `build.py` writes the post pages, the news list and `feed.xml`.
+Add `updated: YYYY-MM-DD` when you rewrite a post. The page shows it, and the sitemap passes it to Google. `checked` is for comparison posts: the date the store listings were read. Comparisons use only facts from each app's current public store listing, link their sources, and name other apps in plain text only. Posts support `##` headings, `-` lists, `|` tables, links and bold. `build.py` writes the post pages, the news list and `feed.xml`.
 
 ## Font and images
 

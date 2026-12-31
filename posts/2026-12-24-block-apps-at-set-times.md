@@ -1,28 +1,42 @@
-title: How to block apps at set times on Android
+title: How to block apps at certain times on Android
 date: 2026-12-24
+updated: 2026-12-31
 app: latch
 tags: guide
-summary: Block social apps during work or after bedtime, first with the tools your phone already has, then with a lock that's harder to switch off.
+summary: Block apps during work, study or sleep on a schedule. Steps for Android's Focus mode, Samsung's Modes and Routines, and an app that's harder to switch off.
 ---
-Your phone may already do this. Try the built-in tools first, and use a blocking app if you keep turning them off.
+Your phone can probably do this without a new app. On most Android phones it is called Focus mode, and Samsung also has Modes and Routines. Try those first, and use a blocking app if you keep turning them off.
 
-## Use Android's own tools
+| Way | Runs on a schedule | How easy it is to get around |
+|---|---|---|
+| Focus mode | Yes | Tap **Take a break** or **Turn off now** |
+| Samsung Modes and Routines | Yes | Turn the mode off |
+| App timers | No, it counts minutes per day | Raise or remove the timer |
+| Latch with strict mode | Yes | Wait out a cooldown of 15 minutes to 24 hours |
 
-Open **Settings**, then **Digital Wellbeing and parental controls**. Google describes three tools on [its help page](https://support.google.com/android/answer/9346420):
+## Set a schedule in Focus mode
 
-- **App timers** pause an app after a number of minutes each day.
-- **Focus mode** pauses the apps you choose, and you can give it a schedule.
-- **Bedtime mode** quiets the phone at night.
+1. Open **Settings**, then **Digital Wellbeing**, then **Focus mode**.
+2. Choose the apps you want to pause.
+3. Tap **Set a schedule** and pick the times and days.
 
-You can switch each of them off in a few taps. For some people that's enough.
+You can't open those apps while it's on, and their notifications wait. **App timers**, in the same menu, are for a daily limit, such as 30 minutes of a game. They start again at midnight. [Google's help page](https://support.google.com/android/answer/9346420) covers both.
 
-## Use Latch when you keep switching it off
+## Set a schedule on a Samsung Galaxy
 
-[Latch](/apps/latch/) sends you back to the home screen when you open a blocked app. The free version has one rule with up to 3 apps.
+1. Open **Settings**, then **Modes and Routines**, and make a mode of your own.
+2. Tap **Stay focused**, then **Restrict app usage**, and choose the apps.
+3. Tap **Turn on automatically** and set the time.
 
-![Latch's block screen](/img/latch/s1.webp)
-![Rules in Latch](/img/latch/s4.webp)
-![Strict mode in Latch](/img/latch/s5.webp)
+The names can differ a little between One UI versions. [Samsung's help page](https://www.samsung.com/us/support/answer/ANS10002538/) has the details.
+
+## Block apps with Latch
+
+[Latch](/apps/latch/) is our app blocker. It shows a block screen over an app during the hours you choose. The free version has one rule with up to 3 apps.
+
+![Latch's block screen](/img/latch/s1.webp) What you see when you open a blocked app.
+![Rules in Latch](/img/latch/s4.webp) A work rule, Monday to Friday.
+![Strict mode in Latch](/img/latch/s5.webp) Choosing the cooldown for strict mode.
 
 1. Tap **Continue**, then allow **Usage access** and **Display over other apps**. Latch can't block anything without them.
 2. Open **Rules** and tap **Add rule**.
@@ -30,10 +44,14 @@ You can switch each of them off in a few taps. For some people that's enough.
 4. Under **When**, keep **Schedule**. Set the start and end times and pick the days.
 5. Tap **Save** and open one of the apps to test it.
 
-## Make it harder to undo
+## Make the block harder to undo
 
-Open the **Strict** tab and tap **Set up**. Ending a rule early then means waiting out the cooldown you chose. Strict mode is free. It also has a **break glass** option that gives you 5 minutes a day, for when you need a blocked app.
+Open the **Strict** tab in Latch and tap **Set up**. You choose a cooldown from 15 minutes to 24 hours. To end strict mode early, you ask, then wait that long. Restarting the phone or changing the clock doesn't shorten the wait.
 
-## Pick a schedule you can keep
+Strict mode is free. It has a **break glass** option that opens blocked apps for 5 minutes a day, for when you need one.
+
+## Pick hours you can keep
 
 Start with one rule for the hours that bother you most, such as 9:00 to 12:00 on weekdays. Add a second block after a week if the first one holds. Daily limits, more rules and blocking only Shorts or Reels inside an app need Latch Pro.
+
+To see how Latch differs from other blockers, read [our comparison with AppBlock and Stay Focused](/news/latch-appblock-stay-focused/).

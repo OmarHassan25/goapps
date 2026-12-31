@@ -568,14 +568,17 @@ def post_page(p):
     a = BY_SLUG[p["app"]]
     ar = p.get("lang") == "ar"
     checked = f'<p class="checked">Store listings checked on {nice_date(p["checked"])}.</p>' if p.get("checked") else ""
-    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"],
+    day = p.get("updated", p["date"])
+    label = "" if day == p["date"] else "آخر تحديث " if ar else "Updated "
+    when = f'<time datetime="{day}">{label}{nice_date(day, p.get("lang"))}</time>'
+    ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "datePublished": p["date"], "dateModified": day,
           "description": p["summary"], "inLanguage": p.get("lang", "en"), "url": SITE + f"/news/{p['slug']}/", "publisher": {"@type": "Organization", "name": "GO Apps"}}
     return (head(f"{p['title']} | GO Apps", p["summary"], f"/news/{p['slug']}/", f"/img/{a['slug']}/og.jpg",
                  f'<script type="application/ld+json">{json.dumps(ld)}</script>\n', lang=p.get("lang", "en"))
             + f"""<article class="wrap prose post"{' dir="rtl"' if ar else ''}>
 <p class="crumb"><a href="/news/">{'الأخبار والأدلة' if ar else 'News and updates'}</a></p>
 <h1>{inline(p['title'])}</h1>
-<p class="meta"><time datetime="{p['date']}">{nice_date(p['date'], p.get('lang'))}</time><a href="/apps/{a['slug']}/">{escape(a['name'])}</a><span class="tag">{tags(p)}</span></p>
+<p class="meta">{when}<a href="/apps/{a['slug']}/">{escape(a['name'])}</a><span class="tag">{tags(p)}</span></p>
 {checked}
 {p['html']}
 </article>
@@ -822,7 +825,8 @@ if __name__ == "__main__":
     (ROOT / "feed.xml").write_text(feed())
     assert set(UPDATES) == set(HOWTO) == set(BY_SLUG) and set(IOS) <= set(BY_SLUG)
     urls = ["/", "/news/", "/privacy/", "/contact/"] + [f"/apps/{a['slug']}/" for a in APPS] + [f"/privacy/{a['slug']}/" for a in APPS] + [f"/news/{p['slug']}/" for p in POSTS]
+    changed = {f"/news/{p['slug']}/": p.get("updated", p["date"]) for p in POSTS}
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{SITE}{u}</loc>{f'<lastmod>{changed[u]}</lastmod>' if u in changed else ''}</url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
     print(f"wrote {len(APPS)} app pages")
