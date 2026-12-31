@@ -1,6 +1,6 @@
 # GO Apps website
 
-Static site for the GO Apps developer account on Google Play. Plain HTML and CSS, no JavaScript. Any static host works (GitHub Pages, Netlify, Cloudflare Pages): publish this folder as it is.
+Static site for the GO Apps developer account on Google Play. Plain HTML and CSS, with one small script, `js/store.js`. Any static host works (GitHub Pages, Netlify, Cloudflare Pages): publish this folder as it is.
 
 ## Before going live
 
@@ -59,7 +59,7 @@ Each app has a background colour in `FIELD` (`build.py`), used for its tile and 
 
 ## Install tracking
 
-`track()` in `build.py` adds a `referrer` tag to every link to our own Google Play listings. The campaign is the page the link is on (`home`, `apps-latch`, `news-…`). Links to other developers' apps and App Store links are not tagged. The site itself sets no cookies and runs no analytics.
+`track()` in `build.py` adds a `referrer` tag to every link to our own Google Play listings. The campaign is the page the link is on (`home`, `apps-latch`, `news-…`). Links to other developers' apps and App Store links are not tagged. The site sets no cookies. `js/store.js` also sends each page view and store tap to our own counter, shown on the private Visitors page. If what it sends changes, update the privacy page in `build.py`.
 
 ## Promo videos and tutorials
 
