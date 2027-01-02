@@ -12,7 +12,7 @@
 <li><strong>Installed Applications:</strong> The app reads your list of installed applications to display them for locking. This information remains on your device.</li>
 <li><strong>Camera Access:</strong> If enabled, the app may capture a photo when an incorrect unlock attempt is made (intruder selfie feature). These photos are stored locally on your device only.</li>
 <li><strong>Device Information:</strong> Basic device information may be collected for analytics and crash reporting purposes, including device model, operating system version, and app version.</li>
-<li><strong>Location Data:</strong> The app may request access to location data for Bluetooth connectivity features. Location data is not stored or transmitted to external servers.</li>
+<li><strong>Location Permission:</strong> If you use Smart Unlock with a trusted Wi-Fi network, the app asks for the location permission, because Android requires it to read the name of the Wi-Fi network you are connected to. The app does not read your GPS position. The names of your trusted networks are saved on your phone only and are not sent to us.</li>
 </ul>
 <h2>2. How We Use Your Information</h2>
 <p>We use the information described above solely for the following purposes:</p>
@@ -45,7 +45,7 @@
 <li><strong>Boot Completed:</strong> To restart the lock service after device reboot.</li>
 <li><strong>Foreground Service:</strong> To keep the lock service running reliably.</li>
 <li><strong>Notifications:</strong> To display the persistent service notification and alerts.</li>
-<li><strong>Location &amp; Bluetooth:</strong> For Bluetooth-related features (e.g., auto-unlock when connected to trusted devices).</li>
+<li><strong>Location &amp; Bluetooth:</strong> For Smart Unlock. Location is used to recognize your trusted Wi-Fi networks, and Bluetooth to recognize your trusted devices.</li>
 <li><strong>Vibrate:</strong> For haptic feedback during lock screen interactions.</li>
 <li><strong>Wake Lock:</strong> To ensure the lock service operates correctly during screen events.</li>
 <li><strong>Alarms:</strong> To schedule service restart tasks for reliability.</li>
